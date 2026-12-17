@@ -1,0 +1,12 @@
+{
+  // Configuración de Cloudflare: genera la web y publica la carpeta dist.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "web-solentine",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

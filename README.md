@@ -17,6 +17,12 @@ Hace falta Node 22.12 o posterior. Abre una terminal en esta carpeta:
 
 `npm run demo` añade un curso ficticio marcado como [PRUEBA] y guarda los correos simulados en `pruebas/salida/correos`. Nada de eso llega a la web final.
 
+Si la carpeta está en un disco externo exFAT y `npm install` falla, crea un archivo `.npmrc` con la línea `bin-links=false`. No lo subas a GitHub: impide publicar en Cloudflare.
+
+## Publicar en Cloudflare
+
+`wrangler.jsonc` ya indica cómo generar la web y qué carpeta publicar. En Cloudflare se deja el comando de publicación `npx wrangler deploy`. Cada subida a `main` publica una versión nueva. Los buscadores no la indexan mientras no exista la variable de compilación `PUBLIC_INDEXABLE=si`.
+
 ## Documentos
 
 - [Cómo editar los contenidos](docs/EDITAR.md)

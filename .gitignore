@@ -11,3 +11,6 @@ pruebas/salida/
 # Material interno: se queda solo en este ordenador
 docs/PENDIENTES.md
 entrega/
+# Solo para discos exFAT (LaCie). En Cloudflare impide publicar: no subir.
+.npmrc
+.wrangler/

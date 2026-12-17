@@ -1,0 +1,26 @@
+numero: 1
+asunto: "¿Qué conviene revisar antes de incorporar un nuevo tratamiento?"
+preencabezado: "Una idea sobre el tiempo de cabina, las próximas fechas de la Academia y un saludo de Posi."
+estado: "borrador"
+autorizadaParaWeb: false
+saludo: "Hola: este es el primer número de «Solentine al día». Queremos que te sirva para decidir con calma qué incorporar a tu salón, centro o spa. Empezamos por una pregunta que escuchamos a menudo."
+idea:
+  titulo: "El tratamiento dura 50 minutos. ¿Y la cabina?"
+  parrafos:
+    - "Cuando calculamos el coste de una sesión solemos contar el producto y el tiempo del tratamiento. Se nos escapa lo que ocurre antes y después: preparar la camilla, recibir a la persona, recoger y ventilar."
+    - "Haz la prueba esta semana. Elige un servicio y anota a qué hora queda ocupada la cabina y a qué hora vuelve a estar lista. Usa ese tiempo, y no el de la carta, para calcular el coste por sesión."
+    - "Con ese dato es más fácil saber si un tratamiento nuevo cabe en tu agenda o si va a ocupar el sitio de otro."
+  enlace: "Ver cómo lo estudiamos contigo"
+  url: "/asesoramiento-empresarial"
+academia:
+  titulo: "Próximas fechas de la Academia"
+  maximo: 3
+  sinFechas: "Estamos preparando las próximas fechas. Si quieres formar a tu equipo, cuéntanos qué necesita."
+showroom:
+  titulo: "Prueba el equipo antes de decidir"
+  texto: "En Son Ferriol puedes ver cómo se maneja un equipo y preguntar por la formación y la asistencia. Dinos cuál te interesa y preparamos la visita."
+  enlace: "Solicitar una demostración"
+posi:
+  titulo: "Posi tiene algo que contarte"
+  texto: "«Me llamo Posi. Nací en una pradera de posidonia, cerca de las islas Baleares. De mis primeros días recuerdo la luz que se colaba entre las hojas y cómo se movían con el agua.»"
+  enlace: "Leer su historia"

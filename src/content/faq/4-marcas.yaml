@@ -1,0 +1,10 @@
+orden: 4
+tema: "Marcas y compromiso"
+preguntas:
+  - p: "¿Alguna marca tiene certificación B Corp?"
+    r: "Sí, Davines tiene certificación B Corp."
+    enlace:
+      texto: "Conocer las marcas"
+      url: "/marcas"
+  - p: "¿Las líneas incluyen protocolos de trabajo?"
+    r: "Las líneas de cabina se acompañan de protocolos paso a paso. Los repasamos contigo en la formación."

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import { motivos } from '../config/motivos';
+import { contacto as c, redes } from '../config/sitio';
+---
+<Base titulo="Contacto" descripcion="Habla con Solentine: Carrer de Plató, 19, Son Ferriol, Mallorca. Teléfono 971 760 563. Consultas sobre marcas, equipos, formación y asistencia." cierre={false}>
+  <section class="apertura contenedor"><div class="dos">
+    <div><h1>Cuéntanos qué necesitas</h1>
+      <dl class="filas datos">
+        <div><dt>Oficina</dt><dd><a href={`tel:${c.oficina.tel}`}>{c.oficina.texto}</a><br /><a href={`mailto:${c.correo}`}>{c.correo}</a></dd></div>
+        <div><dt>Móvil</dt><dd><a href={`tel:${c.movil.tel}`}>{c.movil.texto}</a></dd></div>
+        {c.whatsapp && <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${c.whatsapp}`}>Escribir por WhatsApp</a></dd></div>}
+        <div><dt>Horario</dt><dd>{c.horario.map((h) => <>{h}<br /></>)}</dd></div>
+        <div><dt>Dirección</dt><dd>{c.calle}<br />{c.cp} {c.localidad}, {c.region}<br /><a class="enlace" href={c.mapa}>Cómo llegar</a></dd></div>
+        <div><dt>Redes</dt><dd>{redes.map((r) => <a class="red" href={r.url} rel="noopener">{r.nombre}</a>)}</dd></div>
+      </dl></div>
+    <div class="pila"><h2>Escribir una consulta</h2><Formulario motivos={motivos.filter((m) => m.enContacto).map((m) => m.id)} />
+      <aside class="aparte"><h3>¿Quieres recibir novedades y próximas formaciones?</h3><p>Es una suscripción aparte y voluntaria.</p><a class="enlace" href="/newsletter">Ver la newsletter profesional</a></aside></div>
+  </div></section>
+</Base>
+<style>.datos { margin-top: 2.5rem; } .datos > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: 1rem; } dt { font-weight: 650; } dd { margin: 0; } .red { margin-right: 1.25rem; display: inline-block; } .aparte { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--linea); } @media (max-width: 26rem) { .datos > div { grid-template-columns: 1fr; gap: 0.2rem; } }</style>

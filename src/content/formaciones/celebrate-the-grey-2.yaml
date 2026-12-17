@@ -1,0 +1,13 @@
+publicado: true
+nombre: "Celebrate the Grey 2"
+especialidad: "peluqueria"
+resumen: "La segunda sesión del año dedicada al trabajo con canas."
+dirigida: "Profesionales de peluquería."
+docente: "nicolas-montero"
+modalidad: "presencial"
+lugar: "Sala Solentine, Carrer de Plató, 19, Son Ferriol"
+isla: "Mallorca"
+marcas: []
+convocatorias:
+  - id: "celebrate-the-grey-2-2027-11-22"
+    fecha: "2027-11-22"

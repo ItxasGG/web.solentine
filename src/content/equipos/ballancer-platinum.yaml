@@ -1,0 +1,13 @@
+publicado: true
+orden: 1
+nombre: "Ballancer Platinum"
+marca: "ballancer"
+tecnologia: "Presoterapia"
+uso: "Aplica compresión neumática de forma secuencial mediante prendas que se colocan sobre el cuerpo. Se utiliza en servicios corporales y de bienestar."
+dirigido: "Centros de estética, clínicas y spas que prevén un uso frecuente de la presoterapia."
+detalles:
+  - "Prendas de 24 cámaras"
+  - "Pantalla con programación y memoria para programas personalizados"
+foto: "../../assets/equipos/ballancer-platinum.jpg"
+fotoAlt: "Consola del equipo Ballancer Platinum con la pantalla encendida"
+enShowroom: false

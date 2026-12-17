@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-pruebas/
+.astro/
+.env
+.env.*
+!.env.example
+._*
+.DS_Store
+pruebas/salida/
+# Material interno: se queda solo en este ordenador
+docs/PENDIENTES.md
+entrega/

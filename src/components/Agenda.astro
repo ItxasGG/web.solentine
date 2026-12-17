@@ -1,0 +1,74 @@
+---
+/** Agenda: lista cronológica con filtros y calendario mensual. */
+import Fecha from './Fecha.astro';
+import { especialidades } from '../config/sitio';
+import { dia, mesLargo, type Sesion } from '../lib/datos';
+interface Props { sesiones: Sesion[] }
+const { sesiones } = Astro.props;
+const meses = [...new Set(sesiones.map((s) => s.fecha.slice(0, 7)))];
+const islas = [...new Set(sesiones.map((s) => s.curso.data.modalidad === 'online' ? 'online' : s.curso.data.isla!))].filter(Boolean);
+const temas = [...new Set(sesiones.map((s) => s.curso.data.especialidad))];
+const semanas = (mes: string) => {
+  const [a, m] = mes.split('-').map(Number); const total = new Date(Date.UTC(a, m, 0)).getUTCDate(); const hueco = (new Date(Date.UTC(a, m - 1, 1)).getUTCDay() + 6) % 7;
+  const celdas: (number | null)[] = [...Array(hueco).fill(null), ...Array.from({ length: total }, (_, i) => i + 1)]; while (celdas.length % 7) celdas.push(null);
+  return Array.from({ length: celdas.length / 7 }, (_, i) => celdas.slice(i * 7, i * 7 + 7));
+};
+const en = (mes: string, d: number) => sesiones.filter((s) => s.fecha === `${mes}-${String(d).padStart(2, '0')}`);
+---
+<div class="agenda">
+  <aside>
+    <form class="filtros" aria-label="Filtrar la agenda">
+      {temas.length > 1 && <div class="filtro"><label for="a-tema">Especialidad</label><select id="a-tema" name="especialidad"><option value="">Todas</option>{temas.map((t) => <option value={t}>{especialidades[t]}</option>)}</select></div>}
+      {islas.length > 1 && <div class="filtro"><label for="a-isla">Lugar</label><select id="a-isla" name="isla"><option value="">Todos</option>{islas.map((i) => <option value={i}>{i === 'online' ? 'En línea' : i}</option>)}</select></div>}
+      {meses.length > 1 && <div class="filtro"><label for="a-mes">Fecha</label><select id="a-mes" name="mes"><option value="">Todo el año</option>{meses.map((m) => <option value={m}>{mesLargo(`${m}-01`)}</option>)}</select></div>}
+      <button type="reset" class="enlace limpiar" hidden>Limpiar filtros</button>
+    </form>
+    <details class="calendario"><summary>Ver calendario</summary>
+      {meses.map((m, i) => (
+        <table data-calendario={m} hidden={i > 0}><caption>{mesLargo(`${m}-01`)}</caption>
+          <thead><tr>{[['L', 'lunes'], ['M', 'martes'], ['X', 'miércoles'], ['J', 'jueves'], ['V', 'viernes'], ['S', 'sábado'], ['D', 'domingo']].map(([c, n]) => <th scope="col" abbr={n}>{c}</th>)}</tr></thead>
+          <tbody>{semanas(m).map((sem) => <tr>{sem.map((d) => { const hay = d ? en(m, d) : []; return <td>{d && (hay.length ? <a href={`#s-${hay[0].id}`} data-ids={hay.map((s) => s.id).join(' ')} aria-label={`${dia(hay[0].fecha)}: ${hay.map((s) => s.curso.data.nombre).join(', ')}`}>{d}</a> : d)}</td>; })}</tr>)}</tbody></table>))}
+      {meses.length > 1 && <div class="mover"><button type="button" data-mover="-1">Mes anterior</button><button type="button" data-mover="1">Mes siguiente</button></div>}
+    </details>
+  </aside>
+  <div>
+    <p class="nota" role="status" data-cuenta>{sesiones.length} {sesiones.length === 1 ? 'fecha publicada' : 'fechas publicadas'}</p>
+    {meses.map((m) => <section data-grupo aria-label={mesLargo(`${m}-01`)}><h3 class="mes">{mesLargo(`${m}-01`)}</h3>{sesiones.filter((s) => s.fecha.startsWith(m)).map((s) => <Fecha sesion={s} />)}</section>)}
+    <button type="button" class="boton claro mas" data-mas hidden>Ver todas las fechas del año</button>
+    <div class="mensaje vacio" hidden><p>No hay fechas con esos filtros.</p><button type="button" class="boton" data-todas>Ver todas las fechas</button></div>
+  </div>
+</div>
+<style>
+  .agenda { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); margin-top: 2.5rem; } aside { display: grid; gap: 2rem; align-content: start; }
+  .filtros { display: grid; gap: 1rem; } .filtro label { display: block; font-weight: 650; margin-bottom: 0.35rem; } .limpiar { background: none; border: 0; font: 650 1rem var(--texto); text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; cursor: pointer; justify-self: start; color: inherit; }
+  .mes { font: 400 semi-condensed 1.7rem/1.2 var(--titulares); margin: 2.25rem 0 1rem; } summary { font-weight: 650; cursor: pointer; padding-block: 0.5rem; }
+  table { width: 100%; border-collapse: collapse; text-align: center; } caption { font: 400 semi-condensed 1.35rem/1.3 var(--titulares); padding-block: 0.75rem; text-align: left; } th { font-weight: 600; font-size: 0.9rem; } td, th { height: 2.75rem; width: 14.28%; } td a { display: grid; place-items: center; height: 2.75rem; background: var(--tinta); color: #fff; text-decoration: none; font-weight: 700; } td a:hover { background: #24495b; }
+  .mover { display: flex; justify-content: space-between; gap: 1rem; } .mover button { background: none; border: 0; font: 600 0.95rem var(--texto); color: inherit; text-decoration: underline; padding: 0.6rem 0; cursor: pointer; } .mover button:disabled { opacity: 0.45; cursor: default; }
+  .mas { margin-top: 1.5rem; } .vacio { margin-top: 1.5rem; } .vacio button { margin-top: 1rem; }
+  @media (min-width: 58rem) { .agenda { grid-template-columns: 20rem 1fr; } aside { position: sticky; top: 1.5rem; } [data-grupo]:first-of-type .mes { margin-top: 1rem; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.agenda').forEach((ag) => {
+    const form = ag.querySelector<HTMLFormElement>('form')!; const citas = [...ag.querySelectorAll<HTMLElement>('[data-sesion]')]; const vacio = ag.querySelector<HTMLElement>('.vacio')!;
+    const tablas = [...ag.querySelectorAll<HTMLElement>('[data-calendario]')]; const cal = ag.querySelector('details')!; const botones = [...ag.querySelectorAll<HTMLButtonElement>('[data-mover]')];
+    const limpiar = ag.querySelector<HTMLButtonElement>('.limpiar')!; const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+    if (matchMedia('(min-width: 58rem)').matches) cal.open = true;
+    const mas = ag.querySelector<HTMLButtonElement>('[data-mas]')!; const INICIALES = 8; let todo = false;
+    let mes = 0; const verMes = (i: number) => { mes = Math.max(0, Math.min(tablas.length - 1, i)); tablas.forEach((t, n) => { t.hidden = n !== mes; }); botones.forEach((b) => { b.disabled = b.dataset.mover === '1' ? mes === tablas.length - 1 : mes === 0; }); };
+    botones.forEach((b) => b.addEventListener('click', () => verMes(mes + Number(b.dataset.mover)))); verMes(0);
+    const filtrar = () => {
+      const f = new FormData(form); let n = 0; const filtrado = [...f].some(([, v]) => v); const visibles = new Set<string>();
+      citas.forEach((c) => { const ok = c.dataset.fecha! >= hoy && [...f].every(([k, v]) => !v || c.dataset[k] === v); if (ok) { n++; visibles.add(c.id.slice(2)); } c.hidden = !ok || (!todo && !filtrado && n > INICIALES); });
+      mas.hidden = todo || filtrado || n <= INICIALES;
+      ag.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => { g.hidden = !g.querySelector('[data-sesion]:not([hidden])'); });
+      ag.querySelectorAll<HTMLAnchorElement>('[data-ids]').forEach((a) => { const id = a.dataset.ids!.split(' ').find((x) => visibles.has(x)); a.style.opacity = id ? '' : '.35'; if (id) a.href = `#s-${id}`; });
+      vacio.hidden = n > 0; limpiar.hidden = !filtrado; ag.querySelector('[data-cuenta]')!.textContent = n === 1 ? '1 fecha' : `${n} fechas`;
+      const i = tablas.findIndex((t) => t.dataset.calendario === f.get('mes')); if (i >= 0) verMes(i);
+    };
+    const desplegar = () => { todo = true; filtrar(); };
+    mas.addEventListener('click', () => { const i = citas.findIndex((c) => c.hidden && c.dataset.fecha! >= hoy); desplegar(); citas[i]?.querySelector<HTMLElement>('a')?.focus(); });
+    ag.querySelectorAll('[data-ids]').forEach((a) => a.addEventListener('click', desplegar));
+    if (location.hash.startsWith('#s-')) todo = true;
+    form.addEventListener('change', filtrar); form.addEventListener('reset', () => setTimeout(filtrar)); ag.querySelector('[data-todas]')!.addEventListener('click', () => form.reset()); filtrar();
+  });
+</script>

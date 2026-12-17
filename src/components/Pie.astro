@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logotipo-vertical.png';
+import { contacto, redes } from '../config/sitio';
+const columnas = [
+  { t: 'Para tu negocio', e: [['Peluquería', '/peluqueria'], ['Estética y clínicas', '/estetica-y-clinicas'], ['Hoteles y spas', '/hoteles-y-spas'], ['Asesoramiento empresarial', '/asesoramiento-empresarial']] },
+  { t: 'Marcas y equipos', e: [['Marcas', '/marcas'], ['Equipos', '/aparatologia'], ['Showroom', '/showroom'], ['Servicio técnico', '/servicio-tecnico']] },
+  { t: 'Solentine', e: [['Academia Solentine', '/academia'], ['Nuestra historia', '/solentine'], ['Equipo', '/equipo'], ['Belleza con propósito', '/belleza-con-proposito'], ['Blog', '/blog'], ['Newsletter profesional', '/newsletter']] },
+  { t: 'Contacto', e: [['Hablar con el equipo', '/contacto'], ['Preguntas frecuentes', '/preguntas-frecuentes']] },
+];
+---
+<footer>
+  <div class="contenedor">
+    <div class="rejilla">
+      <div class="marca">
+        <Image src={logo} alt="Solentine, professional cosmetics & aesthetics" width={260} />
+        <p class="nota">Solo para profesionales de la peluquería, la estética y el spa.</p>
+      </div>
+      {columnas.map((c) => <div><h2>{c.t}</h2><ul class="lista">{c.e.map(([t, u]) => <li><a href={u}>{t}</a></li>)}{c.t === 'Contacto' && redes.map((r) => <li><a href={r.url} rel="noopener">{r.nombre}</a></li>)}</ul></div>)}
+    </div>
+    <div class="base nota">
+      <p>{contacto.calle}, {contacto.cp} {contacto.localidad}, {contacto.region}</p>
+      <ul class="legales"><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/politica-de-privacidad">Política de privacidad</a></li><li><a href="/politica-de-cookies">Política de cookies</a></li></ul>
+    </div>
+  </div>
+</footer>
+<style>
+  footer { padding-block: clamp(3rem, 6vw, 5rem) 2rem; }
+  .rejilla { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); }
+  .marca img { width: 7.5rem; } .marca p { margin-top: 1.25rem; max-width: 20ch; }
+  h2 { font: 500 0.85rem/1.4 var(--texto); letter-spacing: 0.07em; margin-bottom: 0.75rem; }
+  .lista a { display: inline-block; padding-block: 0.35rem; text-decoration: none; } .lista a:hover { text-decoration: underline; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; border-top: 1px solid var(--linea); margin-top: 3rem; padding-top: 1.5rem; }
+  .legales { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  @media (max-width: 34rem) { .rejilla { grid-template-columns: 1fr 1fr; } .marca { grid-column: 1 / -1; } }
+</style>

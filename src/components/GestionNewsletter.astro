@@ -1,0 +1,35 @@
+---
+/** Confirmación, preferencias y baja. Todas necesitan el código que llega por correo. */
+import { contacto, servicios, temasNewsletter } from '../config/sitio';
+interface Props { accion: 'confirmar' | 'preferencias' | 'baja'; titulo: string; texto: string; boton: string }
+const { accion, titulo, texto, boton } = Astro.props;
+---
+<section class="apertura contenedor pila gestion" data-url={servicios.newsletter} data-accion={accion}>
+  <h1>{titulo}</h1><p class="entradilla">{texto}</p>
+  <form class="formulario" hidden>
+    {accion === 'preferencias' && <><p>Temas de <strong data-correo></strong></p><fieldset><legend class="solo-lectores">Temas</legend>{temasNewsletter.map((t) => <label class="casilla"><input type="checkbox" name="temas" value={t.id} /><span>{t.texto}</span></label>)}</fieldset></>}
+    <div><button class="boton">{boton}</button></div>
+  </form>
+  <div class="mensaje" role="status" tabindex="-1" hidden></div>
+  <p class="nota">¿Necesitas ayuda? Escribe a <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>.</p>
+</section>
+<script>
+  const s = document.querySelector<HTMLElement>('.gestion')!; const form = s.querySelector('form')!; const aviso = s.querySelector<HTMLElement>('.mensaje')!;
+  const { url, accion } = s.dataset; const token = new URLSearchParams(location.search).get('token');
+  const decir = (t: string, fallo = false, enlace?: [string, string]) => { aviso.className = `mensaje${fallo ? ' fallo' : ''}`; aviso.textContent = t; if (enlace) { const p = document.createElement('p'); const a = document.createElement('a'); [a.textContent, a.href] = enlace; p.append(a); aviso.append(p); } aviso.hidden = false; aviso.focus(); };
+  const pedir = async (ruta: string, cuerpo?: unknown) => { const r = await fetch(`${url}/${ruta}`, cuerpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) } : undefined); const d = await r.json(); if (!r.ok || d.ok !== true) throw new Error(d.error); return d; };
+  const caducado = 'Este enlace no es válido o ha caducado. Puedes pedir uno nuevo desde la página de la newsletter.';
+  const casillas = () => [...form.querySelectorAll<HTMLInputElement>('[name=temas]')];
+  (async () => {
+    if (!url) return decir('La newsletter todavía no está conectada, así que no podemos completar esta acción desde aquí. Escríbenos y te ayudaremos.', true);
+    if (!token) return decir(caducado, true, ['Ir a la newsletter', '/newsletter']);
+    try { const d = await pedir(`preferencias?token=${encodeURIComponent(token)}`); if (accion === 'preferencias') { s.querySelector('[data-correo]')!.textContent = d.correo; casillas().forEach((c) => { c.checked = d.temas.includes(c.value); }); if (d.estado === 'baja') return decir('Este correo está dado de baja. Para volver a recibir la newsletter, suscríbete de nuevo.', false, ['Ir a la newsletter', '/newsletter']); } form.hidden = false; }
+    catch (e) { decir(e instanceof TypeError ? 'No hemos podido conectar. Inténtalo de nuevo dentro de un rato.' : caducado, true); }
+  })();
+  form.addEventListener('submit', async (e) => { e.preventDefault();
+    try { const d = await pedir(accion!, { token, temas: accion === 'preferencias' ? casillas().filter((c) => c.checked).map((c) => c.value) : undefined });
+      if (accion !== 'preferencias') form.hidden = true;
+      if (accion === 'confirmar') decir('Alta confirmada. Ya estás en la lista de «Solentine al día».', false, ['Elegir mis temas', `/newsletter/preferencias?token=${encodeURIComponent(d.token)}`]);
+      else decir(accion === 'baja' ? 'Te hemos dado de baja. No recibirás más envíos de la newsletter.' : 'Hemos guardado tus temas.');
+    } catch { decir('No hemos podido completar la acción. Inténtalo de nuevo.', true); } });
+</script>

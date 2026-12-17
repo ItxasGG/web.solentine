@@ -1,0 +1,58 @@
+---
+/** Alta en la newsletter. breve = versión para portada y blog. */
+import { contacto, servicios, temasNewsletter } from '../config/sitio';
+interface Props { breve?: boolean; id?: string }
+const { breve = false, id = 'nl' } = Astro.props;
+const conectado = Boolean(servicios.newsletter);
+---
+<form class="formulario alta" novalidate data-url={servicios.newsletter}>
+  <div class="campo"><label for={`${id}-correo`}>Correo electrónico</label>
+    <input id={`${id}-correo`} name="correo" type="email" autocomplete="email" required aria-describedby={`${id}-correo-e`} /><p class="error" id={`${id}-correo-e`}></p></div>
+  <details open={!breve}>
+    <summary>Elegir temas <span class="opcional">(opcional)</span></summary>
+    <fieldset class="grupo-temas"><legend class="solo-lectores">Temas que te interesan</legend>
+      {temasNewsletter.map((t) => <label class="casilla"><input type="checkbox" name="temas" value={t.id} /><span>{t.texto}</span></label>)}
+    </fieldset>
+  </details>
+  <div>
+    <label class="casilla"><input type="checkbox" name="acepto" required aria-describedby={`${id}-acepto-e`} /><span>Acepto recibir por correo la newsletter de Solentine. Puedo darme de baja cuando quiera. <a href="/politica-de-privacidad">Información de privacidad</a></span></label>
+    <p class="error" id={`${id}-acepto-e`}></p>
+  </div>
+  <div><button class="boton" type="submit">{conectado ? 'Quiero recibir la newsletter' : 'Solicitar información por correo'}</button></div>
+  {!conectado && <p class="nota">El alta automática todavía no está activa. El botón abrirá tu aplicación de correo para que nos escribas. Esa acción no completa el alta.</p>}
+  <div class="mensaje" role="status" tabindex="-1" hidden></div>
+  <noscript><p class="mensaje">Para suscribirte necesitas JavaScript. También puedes pedir información en <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>.</p></noscript>
+</form>
+<style>
+  summary { font-weight: 650; cursor: pointer; padding-block: 0.4rem; } .opcional { font-weight: 400; color: var(--tinta-suave); }
+  .grupo-temas { gap: 0.7rem; padding-top: 0.75rem; }
+  @media (min-width: 34rem) { .grupo-temas { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+  import { contacto } from '../config/sitio';
+  const interes = new URLSearchParams(location.search).get('interes');
+  document.querySelectorAll<HTMLFormElement>('form.alta').forEach((form) => {
+    const correo = form.querySelector<HTMLInputElement>('[name=correo]')!; const acepto = form.querySelector<HTMLInputElement>('[name=acepto]')!;
+    const aviso = form.querySelector<HTMLElement>('.mensaje')!; const boton = form.querySelector<HTMLButtonElement>('button')!;
+    const temas = () => [...form.querySelectorAll<HTMLInputElement>('[name=temas]:checked')];
+    if (interes) { const c = form.querySelector<HTMLInputElement>(`[name=temas][value="${CSS.escape(interes)}"]`); if (c) { c.checked = true; form.querySelector('details')!.open = true; } }
+    const error = (c: HTMLInputElement, t: string) => { document.getElementById(c.getAttribute('aria-describedby')!)!.textContent = t; if (t) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid'); return !!t; };
+    const decir = (t: string, fallo = false, href?: string) => { aviso.className = `mensaje${fallo ? ' fallo' : ''}`; aviso.textContent = t; if (href) { const p = document.createElement('p'); const a = document.createElement('a'); a.href = href; a.textContent = 'Abrir el correo preparado'; p.append(a); aviso.append(p); } aviso.hidden = false; aviso.focus(); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); aviso.hidden = true;
+      const malCorreo = error(correo, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo.value.trim()) ? '' : 'Escribe un correo completo, como nombre@centro.es.');
+      const malAcepto = error(acepto, acepto.checked ? '' : 'Marca la casilla si quieres recibir la newsletter.');
+      if (malCorreo) return correo.focus(); if (malAcepto) return acepto.focus();
+      const elegidos = temas().map((t) => t.closest('label')!.textContent!.trim());
+      const mail = `mailto:${contacto.correo}?subject=${encodeURIComponent('Información sobre la newsletter «Solentine al día»')}&body=${encodeURIComponent(`Me interesa recibir información sobre la newsletter.\nCorreo: ${correo.value.trim()}${elegidos.length ? `\nTemas: ${elegidos.join(', ')}` : ''}`)}`;
+      if (!form.dataset.url) { location.href = mail; return decir('Hemos preparado el correo. Todavía no estás en la lista: envía el mensaje y te contestaremos.', false, mail); }
+      boton.disabled = true;
+      try {
+        const r = await fetch(`${form.dataset.url}/altas`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ correo: correo.value.trim(), temas: temas().map((t) => t.value), consentimiento: true, textoConsentimiento: acepto.parentElement!.textContent!.trim(), origen: location.pathname }) });
+        const d = await r.json(); if (!r.ok || d.ok !== true) throw new Error();
+        form.reset(); decir('Revisa tu correo. Te hemos enviado un mensaje para terminar el alta o, si ya estabas en la lista, para cambiar tus temas. Hasta que no confirmes, el alta queda pendiente.');
+      } catch { decir('No hemos podido registrar la solicitud. Inténtalo de nuevo o pídenos información por correo.', true, mail); }
+      finally { boton.disabled = false; }
+    });
+  });
+</script>

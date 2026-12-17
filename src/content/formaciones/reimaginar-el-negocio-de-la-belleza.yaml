@@ -1,0 +1,21 @@
+publicado: true
+nombre: "Reimaginar el negocio de la belleza"
+especialidad: "gestion"
+resumen: "Una sesión sobre la gestión del salón y del centro con Javier González. Puedes asistir en la sala o conectarte en línea."
+dirigida: "Personas propietarias o responsables de salones, centros de estética y spas."
+docente: "javier-gonzalez"
+modalidad: "hibrida"
+lugar: "Sala Solentine, Carrer de Plató, 19, Son Ferriol"
+isla: "Mallorca"
+marcas: []
+convocatorias:
+  - id: "reimaginar-el-negocio-de-la-belleza-2027-02-15"
+    fecha: "2027-02-15"
+  - id: "reimaginar-el-negocio-de-la-belleza-2027-03-22"
+    fecha: "2027-03-22"
+  - id: "reimaginar-el-negocio-de-la-belleza-2027-05-24"
+    fecha: "2027-05-24"
+  - id: "reimaginar-el-negocio-de-la-belleza-2027-07-19"
+    fecha: "2027-07-19"
+  - id: "reimaginar-el-negocio-de-la-belleza-2027-09-20"
+    fecha: "2027-09-20"

@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/noto-serif-display/standard.css';
+import '@fontsource-variable/roboto/wght.css';
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import Cierre from '../components/Cierre.astro';
+import { contacto, indexable, redes } from '../config/sitio';
+interface Props { titulo: string; descripcion: string; imagen?: string; tipo?: 'website' | 'article'; cierre?: boolean; ocultar?: boolean; datos?: Record<string, unknown> }
+const { titulo, descripcion, imagen = '/compartir.jpg', tipo = 'website', cierre = true, ocultar = false, datos } = Astro.props;
+const inicio = Astro.url.pathname === '/';
+const completo = inicio ? titulo : `${titulo} · Solentine`;
+const canonica = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
+const negocio = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: contacto.nombre, url: Astro.site, telephone: contacto.oficina.tel, email: contacto.correo, image: new URL('/compartir.jpg', Astro.site), address: { '@type': 'PostalAddress', streetAddress: contacto.calle, postalCode: contacto.cp, addressLocality: contacto.localidad, addressRegion: contacto.region, addressCountry: 'ES' }, areaServed: 'Illes Balears', sameAs: redes.map((r) => r.url) };
+---
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{completo}</title>
+    <meta name="description" content={descripcion} />
+    {(!indexable || ocultar) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#142E3B" />
+    <meta property="og:type" content={tipo} /><meta property="og:locale" content="es_ES" /><meta property="og:site_name" content="Solentine" />
+    <meta property="og:title" content={completo} /><meta property="og:description" content={descripcion} /><meta property="og:url" content={canonica} /><meta property="og:image" content={new URL(imagen, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {inicio && <script is:inline type="application/ld+json" set:html={JSON.stringify(negocio)} />}
+    {datos && <script is:inline type="application/ld+json" set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <Cabecera />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    {cierre && <Cierre />}
+    <Pie />
+  </body>
+</html>
+<style>main:focus { outline: none; box-shadow: none; }</style>

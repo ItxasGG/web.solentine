@@ -1,0 +1,17 @@
+publicado: true
+orden: 6
+nombre: "SISNEO Bioscience"
+grupo: "tecnologia"
+relacion: "Solentine es partner oficial de SISNEO Bioscience."
+especialidad: "Electroporación para estética"
+resumen: "Fabricante español de equipos de electroporación y de los productos que se utilizan con ellos. En Solentine trabajamos con Mesolux."
+negocios:
+  - "Centros de estética"
+  - "Clínicas"
+incorporar:
+  - "Mesolux, un equipo compacto de electroporación transdérmica"
+  - "Protocolos que combinan el equipo con los productos de la marca"
+formacion: "La puesta en marcha incluye práctica con los cabezales. Consulta con Sandra Bustamante qué necesita tu equipo."
+foto: "../../assets/equipos/mesolux.jpg"
+fotoAlt: "Equipo Mesolux de SISNEO con sus cabezales"
+encuadre: "50% 50%"

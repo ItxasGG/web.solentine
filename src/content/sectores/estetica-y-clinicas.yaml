@@ -1,0 +1,40 @@
+orden: 2
+nombre: "Estética y clínicas"
+resumen: "Si quieres incorporar un tratamiento, podemos revisar contigo qué producto o equipo necesitas y organizar una demostración."
+titular: "Un tratamiento nuevo empieza antes de comprar el equipo"
+entrada: "Primero miramos qué pide tu clientela, qué cabina tienes libre y quién realizará el tratamiento. Después hablamos de marcas y aparatos."
+descripcion: "Cosmética profesional y aparatología para centros de estética y clínicas de Baleares, con demostraciones y formación en Son Ferriol."
+foto: "../../assets/fotos/ballancer-en-uso.jpg"
+fotoAlt: "Una profesional programa un equipo de presoterapia"
+preguntaTitulo: "Tres preguntas para empezar"
+pregunta:
+  - "¿Qué tratamiento te piden y hoy no puedes ofrecer?"
+  - "¿Necesitas un equipo o basta con un protocolo cosmético?"
+  - "¿Quién lo realizará y qué formación necesita?"
+ayudas:
+  - titulo: "Elegir la cosmética"
+    texto: "Hidehere y Ferrari Professional responden a necesidades distintas. Inés Murillo te ayuda a ver cuál corresponde a tu carta y a tu titulación."
+    enlace:
+      texto: "Ver las marcas de estética"
+      url: "/marcas#estetica"
+  - titulo: "Probar antes de decidir"
+    texto: "En el showroom puedes ver cómo se maneja un equipo y preguntar por la formación y la asistencia."
+    enlace:
+      texto: "Preparar una visita al showroom"
+      url: "/showroom"
+  - titulo: "Hacer números"
+    texto: "Revisamos contigo el coste por sesión, el tiempo de cabina y las citas que puedes atender."
+    enlace:
+      texto: "Valorar la inversión"
+      url: "/asesoramiento-empresarial"
+marcas:
+  - "hidehere"
+  - "ferrari-professional"
+  - "ballancer"
+  - "sisneo"
+especialidades:
+  - "estetica"
+  - "aparatologia"
+boton:
+  texto: "Solicitar una demostración"
+  url: "/showroom#solicitar"

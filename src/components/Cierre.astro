@@ -1,0 +1,25 @@
+---
+import { contacto } from '../config/sitio';
+---
+<section class="fondo-azul seccion" aria-labelledby="cierre">
+  <div class="contenedor dos">
+    <div>
+      <h2 id="cierre">Cuéntanos qué necesitas</h2>
+      <p class="entradilla" style="margin-top:1.25rem">Llama, escribe o ven a vernos a Son Ferriol. También puedes dejarnos tu consulta y te responderemos.</p>
+      <div class="acciones"><a class="boton" href="/contacto">Escribir una consulta</a><a class="enlace" href={contacto.mapa}>Cómo llegar</a></div>
+    </div>
+    <div class="datos">
+      <dl>
+        <div><dt>Oficina</dt><dd><a href={`tel:${contacto.oficina.tel}`}>{contacto.oficina.texto}</a></dd></div>
+        <div><dt>Móvil</dt><dd><a href={`tel:${contacto.movil.tel}`}>{contacto.movil.texto}</a></dd></div>
+        <div><dt>Correo</dt><dd><a href={`mailto:${contacto.correo}`}>{contacto.correo}</a></dd></div>
+        <div><dt>Dirección</dt><dd>{contacto.calle}, {contacto.cp} {contacto.localidad}, {contacto.region}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<style>
+  .datos { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-end; }
+  dl > div { display: grid; grid-template-columns: 6rem 1fr; padding-block: 0.55rem; }
+  dt { color: var(--tinta); opacity: 0.8; } dd { margin: 0; font-weight: 600; }
+</style>

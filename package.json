@@ -1,0 +1,31 @@
+{
+  "name": "web-solentine",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node node_modules/astro/bin/astro.mjs dev",
+    "build": "node node_modules/astro/bin/astro.mjs build",
+    "preview": "node node_modules/astro/bin/astro.mjs preview",
+    "check": "node node_modules/@astrojs/check/bin/astro-check.js",
+    "build:pruebas": "node pruebas/construir.mjs",
+    "demo": "npm run build:pruebas && node pruebas/servidor.mjs",
+    "capturas": "node pruebas/capturas.mjs",
+    "test": "npm run build && npm run build:pruebas && node pruebas/recorridos.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/noto-serif-display": "^5.3.1",
+    "@fontsource-variable/roboto": "^5.3.1",
+    "astro": "^6.4.8",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^6.0.3"
+  }
+}

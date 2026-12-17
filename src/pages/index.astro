@@ -1,0 +1,151 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Fecha from '../components/Fecha.astro';
+import Newsletter from '../components/Newsletter.astro';
+import SinFoto from '../components/SinFoto.astro';
+import hero from '../assets/fotos/davines-manos-cabello.jpg';
+import formadora from '../assets/fotos/formacion-sala-solentine.jpg';
+import ballancer from '../assets/fotos/ballancer-en-uso.jpg';
+import spa from '../assets/fotos/cabina-spa-menorca.jpg';
+import sala from '../assets/fotos/sala-formacion-camillas.jpg';
+import equipoFoto from '../assets/fotos/ballancer-sesion.jpg';
+import mar from '../assets/fotos/mediterraneo-embarcadero.jpg';
+import posi from '../assets/marca/posi.png';
+import { articulos, equipo, fechaArticulo, marcas, sectores, sesiones } from '../lib/datos';
+import { temasBlog } from '../config/sitio';
+const [ss, ms, ps, as, { proximas }] = await Promise.all([sectores(), marcas(), equipo(), articulos(), sesiones()]);
+const dos = proximas.slice(0, 2);
+// Cifras calculadas con los datos de la web
+const cifras = [
+  [ms.length, 'Marcas profesionales'],
+  proximas.length ? [proximas.length, 'Fechas en la agenda de la Academia'] : [2020, 'Año en que nació Solentine'],
+  [4, 'Islas donde trabajamos'],
+];
+const [primero, ...otros] = as.slice(0, 3);
+---
+<Base titulo="Solentine · Cosmética profesional y aparatología en Baleares" descripcion="Distribuidora de cosmética profesional y aparatología estética en las Islas Baleares. Marcas, formación, showroom y servicio técnico para salones, centros y spas.">
+  <section class="apertura oscura contenedor portada"><div class="rejilla foto">
+    <div class="titulo"><h1>Cosmética y aparatología <span>para profesionales de la belleza</span></h1></div>
+    <div class="texto"><p class="entradilla">Te ayudamos a elegir las marcas y los equipos que encajan en tu salón, centro de estética o spa. Formamos a tu equipo y seguimos a tu lado cuando empiezas a trabajar con ellos.</p>
+      <div class="acciones"><a class="boton" href="/contacto">Hablar con el equipo</a><a class="enlace" href="/marcas">Conocer las marcas</a></div></div>
+    <Picture class="panoramica ambiente" src={hero} formats={['avif', 'webp']} widths={[480, 900, 1300, 1842]} sizes="(min-width: 84rem) 76rem, 100vw" alt="Las manos de un peluquero trabajan el cabello corto y rubio de una mujer de perfil" loading="eager" fetchpriority="high" />
+  </div></section>
+
+  <section class="seccion" aria-labelledby="donde"><div class="contenedor donde">
+    <div><h2 id="donde">¿Dónde trabajas?</h2>
+      <ul class="lugares">{ss.map((s) => <li><h3><a href={`/${s.id}`}>{s.data.nombre}</a></h3><p>{s.data.resumen}</p></li>)}</ul></div>
+    <figure class="triptico">
+      <Image class="ambiente" src={formadora} alt="Una formadora explica un protocolo junto a la camilla mientras varias profesionales toman notas" widths={[480, 800, 1200]} sizes="(min-width: 58rem) 40vw, 66vw" style="object-position:50% 70%" />
+      <Image class="ambiente" src={ballancer} alt="Una profesional programa un equipo de presoterapia" widths={[300, 600]} sizes="(min-width: 58rem) 20vw, 33vw" style="object-position:12% 50%" />
+      <Image class="ambiente" src={spa} alt="Cabina de spa en Menorca, con cuencos de piedra y frascos de aceite" widths={[300, 600, 900]} sizes="(min-width: 58rem) 20vw, 33vw" style="object-position:62% 50%" />
+      <figcaption>Formación, equipos y cabina.</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="cifras" aria-label="Solentine en cifras"><dl class="contenedor">{cifras.map(([n, t]) => <div><dt>{t}</dt><dd>{n}</dd></div>)}</dl></section>
+
+  <section class="seccion" aria-labelledby="marcas"><div class="contenedor centrada">
+    <h2 id="marcas">Las marcas con las que trabajamos</h2>
+    <p>Somos partner oficial de Davines en las Islas Baleares.</p>
+    <ul class="firmas">{ms.map((m) => <li><a href={`/marcas/${m.id}`}>{m.data.foto ? <Image src={m.data.foto} alt="" widths={[300, 600, 900]} sizes="(min-width: 58rem) 30vw, 46vw" style={`object-position:${m.data.encuadre}`} /> : <div aria-hidden="true"><SinFoto lineas={m.data.lineas} proporcion="1 / 1" /></div>}<span class="nombre">{m.data.nombre}</span><span class="que">{m.data.especialidad}</span></a></li>)}</ul>
+    <a class="boton claro" href="/marcas">Ver todas las marcas</a>
+  </div></section>
+
+  <section class="fondo-suave" aria-labelledby="academia">
+    <div class="academia">
+      <Image class="ambiente" src={sala} alt="Sala de formación con las camillas y los manuales preparados" widths={[480, 800, 1200]} sizes="(min-width: 58rem) 42vw, 100vw" />
+      <div class="cuerpo">
+        <h2 id="academia">Academia Solentine</h2>
+        <p class="entradilla">Lo que aprendes aquí, lo practicas en tu salón o en cabina.</p>
+        {dos.length ? <div class="fechas">{dos.map((s) => <Fecha sesion={s} breve />)}</div> : <p>Estamos preparando las próximas fechas. Si ya sabes qué necesita tu equipo, cuéntanoslo.</p>}
+        <a class="boton" href={dos.length ? '/academia#agenda' : '/academia#a-medida'}>{dos.length ? 'Ver la agenda' : 'Consultar próximas formaciones'}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="antes">
+    <div class="contenedor">
+      <h2 id="antes">Antes de incorporar un nuevo tratamiento</h2>
+      <div class="decidir">
+        <div class="probar">
+          <Image class="ambiente" src={equipoFoto} alt="Sesión de presoterapia con un equipo Ballancer junto a la camilla" widths={[480, 900, 1400]} sizes="(min-width: 58rem) 55vw, 100vw" />
+          <h3>Quiero probar un equipo</h3>
+          <p>En Son Ferriol puedes ver cómo se utiliza y preguntar por el manejo, la formación y el servicio técnico.</p>
+          <a class="enlace" href="/showroom">Visitar el showroom</a>
+        </div>
+        <div class="calcular">
+          <ul><li>¿Cuánto cuesta cada sesión?</li><li>¿Cuánto tiempo ocupa la cabina?</li><li>¿Cuántas citas puedes atender?</li></ul>
+          <h3>Quiero saber si me compensa</h3>
+          <p>Revisamos contigo los números del servicio antes de que amplíes la carta.</p>
+          <a class="enlace" href="/asesoramiento-empresarial">Ver el asesoramiento empresarial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="equipo">
+    <div class="contenedor">
+      <div class="cabeza"><h2 id="equipo">Hablarás con personas que conocen tu trabajo</h2><a class="enlace" href="/equipo">Conocer al equipo</a></div>
+      <ul class="retratos">{ps.map((p) => <li><Image class="ambiente" src={p.data.foto} alt="" widths={[200, 400]} sizes="(min-width: 58rem) 14vw, 44vw" style={`object-position:${p.data.encuadre}`} /><strong>{p.data.nombre}</strong><span class="suave">{p.data.cargo}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="proposito fondo-tinta" aria-labelledby="proposito">
+    <Image class="mar" src={mar} alt="Embarcadero de madera sobre el agua turquesa del Mediterráneo" widths={[600, 1000, 1678]} sizes="(min-width: 58rem) 62vw, 100vw" />
+    <div class="relato">
+      <Image class="posi" src={posi} alt="Posi, un caballito de mar de color coral, entre hojas de posidonia" widths={[240, 480]} sizes="13rem" />
+      <div><h2 id="proposito">Belleza con propósito</h2><blockquote>«Me llamo Posi. Nací en una pradera de posidonia, cerca de las islas Baleares.»</blockquote><a class="enlace" href="/belleza-con-proposito">Conoce a Posi</a></div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="leer">
+    <div class="contenedor">
+      <div class="cabeza"><h2 id="leer">Para leer entre cita y cita</h2><a class="enlace" href="/blog">Ver todos los artículos</a></div>
+      <div class="lecturas">
+        <article class="grande"><Image class="ambiente" src={primero.data.imagen} alt={primero.data.imagenAlt} widths={[480, 900, 1400]} sizes="(min-width: 58rem) 52vw, 100vw" /><p class="nota">{temasBlog[primero.data.tema]} · {fechaArticulo(primero.data.fecha)}</p><h3><a href={`/post/${primero.id}`}>{primero.data.titulo}</a></h3></article>
+        <div>{otros.map((a) => <article><p class="nota">{temasBlog[a.data.tema]} · {fechaArticulo(a.data.fecha)}</p><h3><a href={`/post/${a.id}`}>{a.data.titulo}</a></h3><p>Por {a.data.autor}</p></article>)}</div>
+      </div>
+      <div class="dos boletin" id="newsletter">
+        <div><h2>Solentine al día</h2><p class="entradilla">Recibe las próximas fechas de la Academia, descubre qué equipos puedes probar en Son Ferriol y encuentra ideas para gestionar tu salón, centro o spa.</p></div>
+        <div><Newsletter breve id="nl-portada" /><p class="nota" style="margin-top:1rem"><a href="/newsletter">Más sobre la newsletter</a></p></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .portada { padding-top: clamp(1.75rem, 4vw, 3.5rem); --pisa: clamp(3.6rem, 11vw, 9.4rem); }
+  .portada h1 { font-size: clamp(2.7rem, 1rem + 6.2vw, 6.6rem); line-height: 0.98; text-wrap: wrap; } .portada h1 span { display: block; font-size: 0.4em; line-height: 1.1; letter-spacing: -0.015em; margin-top: 0.5em; text-wrap: balance; }
+  .portada :global(picture) { display: contents; } .portada :global(.panoramica) { object-position: 50% 45%; }
+  @media (min-width: 58rem) { .portada h1 span { white-space: nowrap; } .portada .foto { grid-template-columns: 1.7fr 1fr; } .portada .texto { padding-bottom: calc(var(--pisa) + 1rem); } .portada .entradilla { font-size: 1.1rem; } .portada .acciones { margin-top: 1.25rem; gap: 0.5rem 1.1rem; } .portada .boton { padding-inline: 1rem; } }
+  .donde { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); } .lugares { margin-top: 2rem; padding: 0; } .lugares li { border-top: 1px solid var(--linea); padding-block: 1.25rem; }
+  .lugares h3 { font-weight: 500; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem; } .lugares a { text-decoration-color: var(--coral); text-decoration-thickness: 2px; display: inline-block; padding-block: 0.2rem; }
+  .triptico { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 0.4rem; } .triptico img { width: 100%; height: 100%; min-height: 0; object-fit: cover; aspect-ratio: 3 / 4; } .triptico img:first-child { grid-row: span 2; aspect-ratio: auto; position: relative; }
+  figcaption { grid-column: 2; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; padding-top: 0.5rem; }
+  @media (min-width: 58rem) { .donde { grid-template-columns: 1fr 1.75fr; } }
+  .cifras { border-block: 1px solid var(--linea); } .cifras dl { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: clamp(2rem, 4vw, 3.5rem); } .cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; text-align: center; padding: 0.5rem clamp(0.5rem, 2vw, 2rem); } .cifras div + div { border-left: 1px solid var(--linea); }
+  .cifras dd { margin: 0; font: 400 semi-condensed clamp(2.6rem, 2rem + 2vw, 4rem)/1.1 var(--titulares); letter-spacing: -0.02em; } .cifras dt { font-size: clamp(0.72rem, 0.65rem + 0.25vw, 0.9rem); letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.4; margin-top: 0.5rem; max-width: 22ch; }
+  .centrada { text-align: center; } .centrada > p { margin: 1rem auto 0; }
+  .firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; margin: 2.5rem 0; padding: 0; } .firmas a { display: block; text-decoration: none; } .firmas img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .firmas .nombre { display: block; font: 400 semi-condensed clamp(1.2rem, 1rem + 1vw, 1.8rem)/1.15 var(--titulares); letter-spacing: -0.015em; text-transform: uppercase; margin-top: 1rem; } .firmas .que { display: block; font-size: 0.95rem; line-height: 1.45; color: var(--tinta-suave); margin-top: 0.3rem; } .firmas a:hover .nombre { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  @media (min-width: 58rem) { .firmas { grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(1rem, 2vw, 1.75rem); } }
+  .academia { display: grid; } .academia > img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; object-position: 50% 75%; }
+  .academia .cuerpo { padding: clamp(3rem, 7vw, 6.5rem) var(--margen); } .academia .cuerpo > * + * { margin-top: 1.25rem; } .fechas { max-width: 36rem; padding-block: 0.5rem; }
+  @media (min-width: 58rem) { .academia { grid-template-columns: 42fr 58fr; } .academia > img { aspect-ratio: auto; } .academia .cuerpo { padding-left: clamp(3rem, 7vw, 7rem); } }
+  .decidir { display: grid; gap: 3rem; margin-top: 2.5rem; } .decidir h3 { font: 400 semi-condensed 1.8rem/1.2 var(--titulares); margin: 1.5rem 0 0.6rem; }
+  .probar img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .calcular ul { list-style: none; } .calcular li { font: 400 semi-condensed clamp(1.4rem, 1.1rem + 1vw, 1.9rem)/1.25 var(--titulares); border-top: 1px solid var(--linea); padding-block: 1.4rem; } .calcular li:last-child { border-bottom: 1px solid var(--linea); }
+  @media (min-width: 58rem) { .decidir { grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; } }
+  .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 2.5rem; } .cabeza h2 { max-width: 20ch; }
+  .retratos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; padding: 0; list-style: none; } .retratos li { display: grid; align-content: start; line-height: 1.4; } .retratos span { font-size: 0.95rem; }
+  .retratos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 0.75rem; }
+  @media (min-width: 46rem) { .retratos { grid-template-columns: repeat(3, 1fr); } } @media (min-width: 64rem) { .retratos { grid-template-columns: repeat(6, 1fr); } }
+  .proposito { display: grid; } .proposito .mar { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+  .relato { padding: 3rem var(--margen); display: grid; grid-template-columns: minmax(6.5rem, 11rem) 1fr; gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
+  .relato blockquote { margin: 1rem 0; font-size: 1.15rem; line-height: 1.55; }
+  @media (min-width: 72rem) { .proposito { grid-template-columns: 1.1fr 1fr; } .proposito .mar { aspect-ratio: auto; max-height: 36rem; } .relato { padding-block: 5rem; padding-left: clamp(2rem, 4vw, 4.5rem); } }
+  .lecturas { display: grid; gap: 2.5rem; } .lecturas h3 { font: 400 semi-condensed clamp(1.4rem, 1.1rem + 1vw, 2rem)/1.22 var(--titulares); margin: 0.3rem 0 0.4rem; } .lecturas a { text-decoration: none; } .lecturas a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+  .grande img { width: 100%; margin-bottom: 1rem; } .lecturas div article { border-top: 1px solid var(--linea); padding-block: 1.5rem; }
+  @media (min-width: 58rem) { .lecturas { grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 6vw, 6rem); } }
+  .boletin { margin-top: var(--aire); } .boletin h2 { margin-bottom: 1rem; }
+</style>

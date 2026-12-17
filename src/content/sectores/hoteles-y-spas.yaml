@@ -1,0 +1,43 @@
+orden: 3
+nombre: "Hoteles y spas"
+resumen: "Trabajamos contigo la carta de rituales y enseñamos a tu equipo a llevarlos a la práctica en cabina."
+titular: "Que cada ritual salga igual de bien en todas las cabinas"
+entrada: "Al abrir la temporada, parte del equipo acaba de llegar. Preparamos la carta contigo y vamos a tus instalaciones para practicar los protocolos."
+descripcion: "Cartas de rituales, cosmética de spa y formación en las instalaciones de hoteles y spas de Mallorca, Menorca, Ibiza y Formentera."
+foto: "../../assets/fotos/cabina-spa-menorca.jpg"
+fotoAlt: "Cabina de spa en Menorca con toallas, aceites y una camilla reflejada en el espejo"
+preguntaTitulo: "Lo que solemos revisar con la dirección del spa"
+pregunta:
+  - "¿Qué rituales se venden y cuáles alargan la carta sin reservas?"
+  - "¿Cuántas personas hay que formar y en qué fechas pueden reunirse?"
+  - "¿Qué producto se utiliza en cabina y cuál puede llevarse el huésped?"
+ayudas:
+  - titulo: "Ordenar la carta"
+    texto: "Elegimos contigo los rituales faciales y corporales que tienen sentido para tu espacio y tu clientela."
+    enlace:
+      texto: "Ver las marcas de estética"
+      url: "/marcas#estetica"
+  - titulo: "Formar al equipo en el hotel"
+    texto: "Sandra Bustamante se desplaza a tus instalaciones. La formación se hace en vuestras cabinas y con vuestro material."
+    enlace:
+      texto: "Pedir formación para mi equipo"
+      url: "/academia?especialidad=spas#a-medida"
+  - titulo: "Estudiar un servicio nuevo"
+    texto: "Si dudas entre ampliar rituales o incorporar un equipo, revisamos juntos el tiempo de cabina y la inversión."
+    enlace:
+      texto: "Hablar con un asesor"
+      url: "/asesoramiento-empresarial"
+marcas:
+  - "hidehere"
+  - "ballancer"
+especialidades:
+  - "spas"
+  - "estetica"
+experiencia:
+  titulo: "Una formación de rituales en Menorca"
+  texto: "En un hotel resort de la isla, Sandra Bustamante enseñó al equipo del spa varios rituales de cabina. Esta formación ya se ha realizado. Si quieres algo parecido para tu equipo, lo preparamos a medida."
+  foto: "../../assets/fotos/cabina-spa-menorca.jpg"
+  fotoAlt: "La cabina de Menorca donde se realizó la formación, con la camilla preparada"
+boton:
+  texto: "Pedir formación para mi equipo"
+  url: "/academia?especialidad=spas#a-medida"

@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const gs = (await getCollection('faq')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<Base titulo="Preguntas frecuentes" descripcion="Quién puede comprar en Solentine, cómo probar un equipo, cómo pedir formación y cómo contactar con el servicio técnico.">
+  <section class="apertura oscura contenedor"><h1>Preguntas frecuentes</h1></section>
+  <div class="contenedor grupos">{gs.map((g) => <section class="dos estrecha"><h2>{g.data.tema}</h2><div>{g.data.preguntas.map((q) => <details><summary>{q.p}</summary><div class="pila"><p>{q.r}</p>{q.enlace && <a class="enlace" href={q.enlace.url}>{q.enlace.texto}</a>}</div></details>)}</div></section>)}</div>
+</Base>
+<style>.apertura { padding-bottom: 3rem; } .grupos { display: grid; gap: 4.5rem; padding-bottom: var(--aire); } h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); } details { border-top: 1px solid var(--linea); } details:last-child { border-bottom: 1px solid var(--linea); } summary { cursor: pointer; font-weight: 650; font-size: 1.1rem; padding-block: 1.15rem; } details > div { padding-bottom: 1.5rem; }</style>

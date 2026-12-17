@@ -1,0 +1,19 @@
+publicado: false
+orden: 2
+nombre: "Comfort Zone"
+grupo: "estetica"
+relacion: "Solentine es partner oficial de Comfort Zone en las Islas Baleares."
+especialidad: "Estética facial, corporal y rituales de spa"
+resumen: "Cosmética profesional para cabina, del mismo grupo que Davines, con certificación B Corp. La trabajan centros de estética y spas de hotel."
+negocios:
+  - "Centros de estética"
+  - "Hoteles y spas"
+incorporar:
+  - "Tratamientos faciales y corporales con protocolo de cabina"
+  - "Rituales de spa como Tranquillity o Aromasoul"
+  - "Producto para que tu clientela continúe el cuidado en casa"
+formacion: "Sandra Bustamante forma a los equipos en nuestra sala y en las instalaciones de hoteles y spas. También se realizan formaciones en la sala técnica de la marca en Barcelona."
+foto: "../../assets/fotos/formacion-comfort-zone.jpg"
+fotoAlt: "Sala de formación de Comfort Zone con las camillas y los manuales preparados"
+encuadre: "50% 70%"
+web: "https://www.comfortzoneskin.com/"

@@ -1,0 +1,13 @@
+publicado: true
+orden: 3
+nombre: "Mesolux"
+marca: "sisneo"
+tecnologia: "Electroporación transdérmica"
+uso: "Equipo de electroporación que se utiliza en cabina junto con productos cosméticos, con cabezales distintos según la zona de trabajo."
+dirigido: "Centros de estética y clínicas con tratamientos faciales, corporales o capilares."
+detalles:
+  - "Consola compacta de sobremesa"
+  - "Varios cabezales intercambiables"
+foto: "../../assets/equipos/mesolux.jpg"
+fotoAlt: "Equipo Mesolux de color blanco con tres cabezales"
+enShowroom: false

@@ -1,0 +1,20 @@
+orden: 1
+tema: "Comprar en Solentine"
+preguntas:
+  - p: "¿Quién puede comprar?"
+    r: "Trabajamos solo con profesionales: salones de peluquería, centros de estética, clínicas, hoteles, spas y autónomos titulados. No vendemos a particulares."
+  - p: "¿Dónde estáis?"
+    r: "En Carrer de Plató, 19, en Son Ferriol, Mallorca. Atendemos a profesionales de todas las islas."
+    enlace:
+      texto: "Cómo llegar y horario"
+      url: "/contacto"
+  - p: "¿Puedo conocer los productos antes de hacer un pedido?"
+    r: "Sí. Cuéntanos qué línea te interesa y el equipo comercial te explicará cómo puedes probarla."
+    enlace:
+      texto: "Preguntar por una marca"
+      url: "/contacto?motivo=marca"
+  - p: "¿Cuáles son los plazos de entrega y las condiciones de compra?"
+    r: "Dependen de la marca, del pedido y de la isla. Pídelos a la oficina y te daremos la información vigente para tu caso."
+    enlace:
+      texto: "Consultar condiciones"
+      url: "/contacto"

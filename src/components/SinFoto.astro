@@ -1,0 +1,10 @@
+---
+// Composición tipográfica para las marcas que aún no tienen una foto con permiso.
+interface Props { lineas: string[]; proporcion?: string; class?: string }
+const { lineas, proporcion, class: clase } = Astro.props;
+---
+<div class:list={['sin-foto', clase]} style={proporcion && `aspect-ratio:${proporcion}`}><ul aria-label="Líneas">{lineas.map((l) => <li>{l}</li>)}</ul></div>
+<style>
+  .sin-foto { container-type: inline-size; display: grid; align-content: end; width: 100%; background: var(--azul); color: var(--tinta); }
+  ul { list-style: none; margin: 0; padding: clamp(1rem, 8cqi, 3rem); } li { font: 400 semi-condensed clamp(1.2rem, 10cqi, 4.2rem)/1.08 var(--titulares); letter-spacing: -0.02em; text-transform: uppercase; }
+</style>

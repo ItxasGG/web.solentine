@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { contacto } from '../config/sitio';
+/* Texto legal. Los datos de contacto salen de src/config/sitio.ts */
+---
+<Base titulo="Aviso legal" descripcion="Información legal y condiciones de uso de la web de Solentine." ocultar cierre={false}><section class="apertura contenedor prosa"><h1>Aviso legal</h1>
+<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico, estos son los datos del titular de la web www.solentine.com:</p>
+<ul><li>Titular: SOMOSCAYA S.L.</li><li>Nombre comercial: Solentine Cosmética</li><li>CIF: B57752123</li><li>Dirección: {contacto.calle}, {contacto.cp} {contacto.localidad}, {contacto.region}</li><li>Correo: <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a></li><li>Teléfono: {contacto.oficina.texto}</li></ul>
+<h2>Uso de la web</h2><p>La finalidad de esta web es dar a conocer la empresa y sus servicios a profesionales. El acceso atribuye la condición de usuario e implica la aceptación de estas condiciones.</p>
+<h2>Contenidos</h2><p>Los contenidos se han elaborado con fuentes internas y externas. Solentine Cosmética puede modificarlos en cualquier momento.</p>
+<h2>Enlaces a otras webs</h2><p>La web puede enlazar a páginas de terceros para ampliar información. Solentine Cosmética no controla sus contenidos ni responde de ellos. Consulta las condiciones y la política de privacidad de cada página.</p>
+<h2>Propiedad intelectual e industrial</h2><p>Todos los derechos están reservados. No se permite reproducir ni difundir los contenidos con finalidad pública o comercial sin el consentimiento previo y por escrito del titular.</p>
+<h2>Legislación</h2><p>Este aviso legal se rige por la legislación española. Las partes se someten a los juzgados y tribunales de Palma, salvo que una norma obligue a otra cosa.</p>
+</section></Base>

@@ -1,0 +1,15 @@
+# Curso FICTICIO para probar la lista de aviso. Solo se ve con PUBLIC_PRUEBAS=si.
+nombre: "[PRUEBA] Curso completo"
+especialidad: "aparatologia"
+resumen: "Dato ficticio para comprobar el aviso de plaza y el archivo de convocatorias."
+modalidad: "presencial"
+lugar: "Sala de prueba"
+isla: "Menorca"
+convocatorias:
+  - id: "prueba-completa-1"
+    fecha: "2027-02-10"
+    horario: "10:00 a 13:00"
+    plazas: 8
+    estado: "completa"
+  - id: "prueba-pasada"
+    fecha: "2026-03-10"

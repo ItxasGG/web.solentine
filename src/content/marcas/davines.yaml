@@ -1,0 +1,19 @@
+publicado: true
+orden: 1
+nombre: "Davines"
+grupo: "capilar"
+relacion: "Solentine es partner oficial de Davines en las Islas Baleares."
+especialidad: "Cuidado capilar, coloración y acabado"
+resumen: "Firma de Parma dedicada al cabello desde 1983, con certificación B Corp. Trabajamos con los salones de las islas tanto la elección de líneas como la formación para usarlas."
+negocios:
+  - "Salones de peluquería"
+  - "Spas con servicio de cabello"
+incorporar:
+  - "Una carta de coloración y decoloración con la que tu equipo se sienta con seguridad"
+  - "Líneas de cuidado para el lavacabezas y para recomendar en casa"
+  - "Productos de acabado y peinado"
+formacion: "Nicolás Montero acompaña a los salones en técnica y producto. La Academia reúne durante el año sesiones de color, cuidado capilar y acabado."
+foto: "../../assets/fotos/davines-manos-cabello.jpg"
+fotoAlt: "Un peluquero revisa con la mano el cabello corto y rubio de una modelo"
+encuadre: "50% 40%"
+web: "https://www.davines.com/"

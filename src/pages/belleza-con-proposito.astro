@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import posi from '../assets/marca/posi.png';
+import mar from '../assets/fotos/mediterraneo-embarcadero.jpg';
+import { capitulosPosi } from '../lib/datos';
+const caps = await Promise.all((await capitulosPosi()).map(async (c) => ({ c, Texto: (await render(c)).Content })));
+const proyectos = await getCollection('iniciativas', (i) => i.data.publicado);
+const estados = [['objetivo', 'Objetivos'], ['en-marcha', 'En marcha'], ['terminada', 'Acciones terminadas']] as const;
+---
+<Base titulo="Belleza con propósito" descripcion="Posi, un caballito de mar nacido en una pradera de posidonia, cuenta la relación de Solentine con el Mediterráneo y su regeneración.">
+  <section class="inicio"><div class="contenedor escena">
+    <div class="pila"><h1>Cuidar el Mediterráneo empieza aquí, en Baleares</h1>
+      <blockquote><p>«Me llamo Posi. Nací en una pradera de posidonia, cerca de las islas Baleares. De mis primeros días recuerdo la luz que se colaba entre las hojas y cómo se movían con el agua. Allí encontré refugio. Y, si miras de cerca, verás que comparto casa con muchos otros vecinos.»</p></blockquote></div>
+    <Image src={posi} alt="Ilustración de Posi, un caballito de mar de color coral que mira hacia la izquierda, con la cola enrollada en una hoja de posidonia" widths={[320, 640, 941]} sizes="(min-width: 58rem) 26rem, 70vw" loading="eager" />
+  </div></section>
+  <div class="capitulos contenedor">{caps.map(({ c, Texto }) => <section><h2>{c.data.titulo}</h2><div class="prosa"><Texto /></div></section>)}</div>
+  <figure><Image src={mar} alt="Agua turquesa del Mediterráneo junto a un embarcadero de madera" widths={[700, 1200, 1678]} sizes="100vw" /></figure>
+  <section class="seccion"><div class="contenedor dos estrecha"><h2>De la sostenibilidad a la regeneración</h2><div class="pila">
+    <p class="entradilla">La sostenibilidad cuida lo que tenemos. La regeneración va un paso más allá y ayuda a recuperar lo que se ha deteriorado.</p>
+    {proyectos.length === 0 ? <p>Queremos contribuir a la regeneración de las praderas de posidonia de las islas. Cuando haya un proyecto en marcha, lo contaremos aquí con su ubicación, las entidades que participan y sus resultados.</p>
+      : estados.map(([id, t]) => { const l = proyectos.filter((p) => p.data.estado === id); return l.length > 0 && <div><h3>{t}</h3><ul class="filas">{l.map(({ data: p }) => <li>{p.foto && <Image src={p.foto} alt={p.fotoAlt ?? ''} width={800} />}<h4>{p.titulo}</h4><p>{p.descripcion}</p><p class="suave">{[p.ubicacion, p.fecha, p.entidades.join(', ')].filter(Boolean).join(' · ')}</p>{p.resultados.map((r) => <p>{r.texto} <span class="nota">Fuente: {r.fuente}</span></p>)}</li>)}</ul></div>; })}
+    <a class="boton" href="/newsletter?interes=mediterraneo">Quiero conocer las iniciativas</a>
+  </div></div></section>
+</Base>
+<style>
+  .inicio { background: #cee0fd; } .escena { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 5rem); } blockquote { margin: 2rem 0 0; font: 400 semi-condensed clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem)/1.45 var(--titulares); } .escena > img { width: min(100%, 22rem); margin-inline: auto; border: 0.75rem solid var(--fondo); }
+  @media (min-width: 58rem) { .escena { grid-template-columns: 1.35fr 1fr; align-items: center; gap: 5rem; padding-block: 3rem; } .escena > img { width: auto; max-height: min(46rem, 88vh); } }
+  .capitulos { padding-block: var(--aire); display: grid; gap: clamp(3.5rem, 8vw, 7rem); } .capitulos section { display: grid; gap: 1.25rem 4rem; } .capitulos .prosa { font-size: 1.2rem; line-height: 1.7; max-width: 46ch; }
+  @media (min-width: 58rem) { .capitulos section { grid-template-columns: 1fr 1.4fr; } .capitulos section:nth-child(2) { margin-left: 12%; } .capitulos section:nth-child(3) { margin-left: 4%; } }
+  figure img { width: 100%; max-height: 34rem; object-fit: cover; } figure + .seccion { padding-top: var(--aire); } h4 { margin: 0; font-size: 1.1rem; }
+</style>

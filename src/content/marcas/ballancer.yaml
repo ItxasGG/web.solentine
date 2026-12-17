@@ -1,0 +1,19 @@
+publicado: true
+orden: 5
+nombre: "Ballancer"
+grupo: "tecnologia"
+relacion: "Solentine distribuye la presoterapia Ballancer en las Islas Baleares."
+especialidad: "Presoterapia profesional"
+resumen: "Sistema de presoterapia por compresión neumática que se aplica mediante prendas. Está pensado para centros de estética, espacios de bienestar y spas."
+negocios:
+  - "Centros de estética"
+  - "Clínicas"
+  - "Hoteles y spas"
+incorporar:
+  - "Un servicio corporal que puede ofrecerse solo o dentro de un programa"
+  - "Un equipo en versión Platinum o Gold, según el uso previsto"
+formacion: "Antes de empezar, enseñamos a tu equipo a colocar las prendas, elegir el programa y explicar la sesión."
+foto: "../../assets/fotos/ballancer-en-uso.jpg"
+fotoAlt: "Una profesional programa el equipo Ballancer con las prendas ya colocadas"
+encuadre: "50% 50%"
+web: "https://www.ballancer.com/"

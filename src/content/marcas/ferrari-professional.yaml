@@ -1,0 +1,18 @@
+publicado: true
+orden: 4
+nombre: "Ferrari Professional"
+grupo: "estetica"
+relacion: "Solentine distribuye Ferrari Professional en las Islas Baleares."
+especialidad: "Estética avanzada"
+resumen: "Firma italiana especializada en productos para la estética avanzada. Te ayudamos a saber qué referencias corresponden a tu titulación y a tu tipo de centro."
+negocios:
+  - "Centros de estética"
+  - "Clínicas"
+incorporar:
+  - "Productos de peeling y bioestimulación cosmética, según el perfil profesional"
+  - "Protocolos para ordenar la carta de tratamientos faciales"
+formacion: "La formación se organiza según la titulación y la experiencia del equipo. Cuéntanos qué tratamientos realizas y te orientamos."
+foto: "../../assets/fotos/ferrari-professional-campana.jpg"
+fotoAlt: "Imagen de campaña de Ferrari Professional con su logotipo"
+encuadre: "50% 50%"
+web: "https://www.ferrariprofessional.com/"

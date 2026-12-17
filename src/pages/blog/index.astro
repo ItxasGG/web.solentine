@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { temasBlog } from '../../config/sitio';
+import { articulos, fechaArticulo } from '../../lib/datos';
+const as = await articulos(); const temas = Object.entries(temasBlog).filter(([id]) => as.some((a) => a.data.tema === id));
+---
+<Base titulo="Blog" descripcion="Artículos para profesionales de la peluquería y la estética: gestión de equipos, formación, sostenibilidad y tendencias.">
+  <section class="apertura oscura contenedor"><div class="rejilla ancha"><h1>Para leer entre cita y cita</h1><p class="entradilla">Ideas y experiencias del equipo de Solentine sobre el trabajo en el salón y en cabina.</p></div></section>
+  <section class="seccion"><div class="contenedor">
+    <div class="temas" role="group" aria-label="Filtrar por tema"><button type="button" data-tema="" aria-pressed="true">Todos</button>{temas.map(([id, t]) => <button type="button" data-tema={id} aria-pressed="false">{t}</button>)}</div>
+    <div class="lista-art">{as.map((a, i) => <article data-articulo={a.data.tema}><a href={`/post/${a.id}`} tabindex="-1" aria-hidden="true"><Image src={a.data.imagen} alt="" widths={[400, 800]} sizes="(min-width: 46rem) 32vw, 100vw" loading={i < 2 ? 'eager' : 'lazy'} /></a><div><p class="nota">{temasBlog[a.data.tema]} · {fechaArticulo(a.data.fecha)} · {a.data.autor}</p><h2><a href={`/post/${a.id}`}>{a.data.titulo}</a></h2><p>{a.data.descripcion}</p></div></article>)}</div>
+  </div></section>
+</Base>
+<style>
+  .temas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; } .temas button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--tinta); background: none; color: var(--tinta); font: 600 1rem var(--texto); border-radius: 2px; cursor: pointer; } .temas [aria-pressed='true'] { background: var(--tinta); color: #fff; }
+  article { display: grid; gap: 1.25rem 3rem; padding-block: 2.5rem; border-top: 1px solid var(--linea); } img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; } h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); line-height: 1.18; margin: 0.5rem 0 0.9rem; } h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+  @media (min-width: 46rem) { article { grid-template-columns: 0.7fr 1.3fr; align-items: center; } }
+</style>
+<script>
+  const bs = [...document.querySelectorAll<HTMLButtonElement>('[data-tema]')]; const as = [...document.querySelectorAll<HTMLElement>('[data-articulo]')];
+  const ver = (t: string) => { bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === t))); as.forEach((a) => { a.hidden = !!t && a.dataset.articulo !== t; }); };
+  bs.forEach((b) => b.addEventListener('click', () => { ver(b.dataset.tema!); history.replaceState(null, '', b.dataset.tema ? `?tema=${b.dataset.tema}` : location.pathname); }));
+  const t = new URLSearchParams(location.search).get('tema'); if (t && bs.some((b) => b.dataset.tema === t)) ver(t);
+</script>

@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { edicionesPublicas } from '../../lib/datos';
+const eds = await edicionesPublicas();
+---
+<Base titulo="Newsletter profesional" descripcion="Solentine al día: fechas de la Academia, equipos para probar en Son Ferriol e ideas para gestionar tu salón, centro o spa.">
+  <section class="apertura contenedor"><div class="dos">
+    <div class="pila"><h1>Solentine al día</h1><p class="entradilla">Recibe las próximas fechas de la Academia, descubre qué equipos puedes probar en Son Ferriol y encuentra ideas para gestionar tu salón, centro o spa.</p>
+      <ol class="filas" style="margin-top:2.5rem"><li>Escribe tu correo y, si quieres, elige los temas.</li><li>Te enviamos un mensaje para confirmar que eres tú.</li><li>Tu alta se completa cuando lo confirmas. En cada envío podrás cambiar los temas o darte de baja.</li></ol></div>
+    <div><Newsletter id="nl-pagina" /></div></div></section>
+  {eds.length > 0 && <section class="seccion"><div class="contenedor"><h2>Ediciones anteriores</h2><ul class="filas" style="margin-top:2rem">{eds.map((e) => <li><a href={`/newsletter/ediciones/${e.id}`}>{e.data.asunto}</a></li>)}</ul></div></section>}
+</Base>
+<style>ol { list-style: none; }</style>

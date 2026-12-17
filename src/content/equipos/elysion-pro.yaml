@@ -1,0 +1,11 @@
+publicado: false
+orden: 10
+nombre: "Elysion Pro"
+marca: "cocoon-medical"
+tecnologia: "Láser de diodo"
+uso: "PENDIENTE: completar con la ficha técnica del fabricante."
+dirigido: "PENDIENTE"
+detalles: []
+foto: "../../assets/equipos/elysion-pro.jpg"
+fotoAlt: "Equipo Elysion Pro"
+enShowroom: false

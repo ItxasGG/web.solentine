@@ -1,0 +1,12 @@
+publicado: true
+orden: 2
+nombre: "Ballancer Gold"
+marca: "ballancer"
+tecnologia: "Presoterapia"
+uso: "Aplica compresión neumática de forma secuencial mediante prendas que se colocan sobre el cuerpo. Se utiliza en servicios corporales y de bienestar."
+dirigido: "Centros de estética y espacios de bienestar que quieren incorporar la presoterapia a su carta."
+detalles:
+  - "Tres ciclos de trabajo: pretratamiento, Ballancer e intenso"
+foto: "../../assets/equipos/ballancer-gold.jpg"
+fotoAlt: "Consola del equipo Ballancer Gold"
+enShowroom: false

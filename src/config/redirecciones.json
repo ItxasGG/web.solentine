@@ -1,0 +1,21 @@
+[
+  { "de": "/about-3", "a": "/academia" },
+  { "de": "/taller-formaciones", "a": "/academia" },
+  { "de": "/contact-3", "a": "/contacto" },
+  { "de": "/about-2", "a": "/preguntas-frecuentes" },
+  { "de": "/servicios", "a": "/equipo" },
+  { "de": "/qué-es-solentine", "a": "/solentine" },
+  { "de": "/firmas", "a": "/marcas" },
+  { "de": "/aparatología", "a": "/aparatologia" },
+  { "de": "/presoterapiaballancerbaleares", "a": "/marcas/ballancer" },
+  { "de": "/inquiry-services-page", "a": "/asesoramiento-empresarial" },
+  { "de": "/política-de-privacidad", "a": "/politica-de-privacidad" },
+  { "de": "/política-de-cookies", "a": "/politica-de-cookies" },
+  { "de": "/blog/categories/viajes", "a": "/blog" },
+  { "de": "/blog/categories/inspiración", "a": "/blog" },
+  { "de": "/blog/categories/inteligencia-emocional", "a": "/blog?tema=equipos" },
+  { "de": "/blog/categories/managament", "a": "/blog?tema=gestion" },
+  { "de": "/blog/categories/estética-regenerativa", "a": "/blog?tema=estetica" },
+  { "de": "/blog/categories/formación-invierte-en-talento", "a": "/blog?tema=formacion" },
+  { "de": "/blog/categories/sostenibilidad", "a": "/blog?tema=sostenibilidad" }
+]

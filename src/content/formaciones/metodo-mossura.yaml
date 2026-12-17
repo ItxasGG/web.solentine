@@ -1,0 +1,21 @@
+publicado: true
+nombre: "Método Mossura"
+especialidad: "estetica"
+resumen: "Formación técnica de estética dirigida por Sandra Bustamante."
+dirigida: "Profesionales de la estética."
+docente: "sandra-bustamante"
+modalidad: "presencial"
+lugar: "Sala Solentine, Carrer de Plató, 19, Son Ferriol"
+isla: "Mallorca"
+marcas: []
+convocatorias:
+  - id: "metodo-mossura-2027-03-08"
+    fecha: "2027-03-08"
+  - id: "metodo-mossura-2027-07-05"
+    fecha: "2027-07-05"
+  - id: "metodo-mossura-2027-09-06"
+    fecha: "2027-09-06"
+  - id: "metodo-mossura-2027-10-04"
+    fecha: "2027-10-04"
+  - id: "metodo-mossura-2027-11-08"
+    fecha: "2027-11-08"

@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { equipos } from '../lib/datos';
+const es = await Promise.all((await equipos()).map(async (e) => ({ e, marca: e.data.marca && await getEntry(e.data.marca) })));
+---
+<Base titulo="Aparatología" descripcion="Equipos de presoterapia y electroporación para centros de estética, clínicas y spas de Baleares, con demostración, formación y servicio técnico local.">
+  <section class="apertura oscura contenedor"><div class="rejilla ancha"><h1>Aparatología que puedes probar, aprender y mantener en Baleares</h1><div class="pila"><p class="entradilla">Te contamos para qué se utiliza cada equipo y a quién le encaja. Después puedes verlo funcionar con nosotros.</p><div class="acciones"><a class="boton" href="/showroom#solicitar">Solicitar una demostración</a><a class="enlace" href="/servicio-tecnico">Necesito asistencia técnica</a></div></div></div></section>
+  <div class="contenedor equipos">{es.map(({ e, marca }) => (
+    <article id={e.id}>
+      <Image src={e.data.foto} alt={e.data.fotoAlt} widths={[480, 900, 1300]} sizes="(min-width: 58rem) 48vw, 100vw" />
+      <div><p class="antetitulo">{e.data.tecnologia}</p><h2>{e.data.nombre}</h2>
+        <dl><div><dt>Para qué se utiliza</dt><dd>{e.data.uso}</dd></div><div><dt>A quién va dirigido</dt><dd>{e.data.dirigido}</dd></div>{e.data.detalles.length > 0 && <div><dt>Características</dt><dd><ul>{e.data.detalles.map((x) => <li>{x}</li>)}</ul></dd></div>}<div><dt>Cómo probarlo</dt><dd>Pide una demostración y te diremos cuándo podemos prepararla en Son Ferriol.</dd></div><div><dt>Asistencia</dt><dd>Formación para tu equipo y servicio técnico local.</dd></div></dl>
+        <div class="acciones"><a class="boton" href={`/showroom?equipo=${e.id}#solicitar`}>Solicitar una demostración<span class="solo-lectores"> de {e.data.nombre}</span></a>{marca && <a class="enlace" href={`/marcas/${marca.id}`}>Conocer {marca.data.nombre}</a>}</div></div>
+    </article>))}</div>
+</Base>
+<style>
+  .equipos { display: grid; gap: var(--aire); padding-bottom: var(--aire); } article { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); } article img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; } h2 { margin: 0.4rem 0 1.5rem; }
+  dl > div { padding-block: 0.9rem; border-top: 1px solid var(--linea); } dt { font-weight: 650; } dd { margin: 0; } dd ul { padding-left: 1.2rem; }
+  @media (min-width: 58rem) { article { grid-template-columns: 1.1fr 1fr; align-items: start; } article:nth-child(even) { grid-template-columns: 1fr 1.1fr; } article:nth-child(even) img { order: 2; } }
+</style>

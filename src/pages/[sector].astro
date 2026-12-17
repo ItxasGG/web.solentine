@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import { getEntries } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Fecha from '../components/Fecha.astro';
+import { sectores, sesiones } from '../lib/datos';
+export async function getStaticPaths() { return (await sectores()).map((s) => ({ params: { sector: s.id }, props: { s } })); }
+const { s } = Astro.props; const d = s.data;
+const ms = (await getEntries(d.marcas)).filter((m) => m.data.publicado);
+const fechas = (await sesiones()).proximas.filter((x) => d.especialidades.includes(x.curso.data.especialidad)).slice(0, 3);
+---
+<Base titulo={d.nombre} descripcion={d.descripcion}>
+  <section class="apertura oscura contenedor">
+    <div class="rejilla foto">
+      <div class="titulo"><p class="antetitulo">{d.nombre}</p><h1>{d.titular}</h1></div>
+      <div class="texto"><p class="entradilla">{d.entrada}</p><div class="acciones"><a class="boton" href={d.boton.url}>{d.boton.texto}</a></div></div>
+      <Image class="panoramica ambiente" src={d.foto} alt={d.fotoAlt} widths={[480, 900, 1300, 2000]} sizes="(min-width: 84rem) 76rem, 100vw" style={`object-position:${d.encuadre}`} loading="eager" />
+    </div>
+  </section>
+  <section class="fondo-suave seccion"><div class="contenedor dos estrecha"><h2>{d.preguntaTitulo}</h2><ol class="preguntas">{d.pregunta.map((p) => <li>{p}</li>)}</ol></div></section>
+  <section class="seccion"><div class="contenedor"><h2>Cómo te ayudamos</h2>
+    <div class="ayudas">{d.ayudas.map((a) => <div><h3>{a.titulo}</h3><div><p>{a.texto}</p><a class="enlace" href={a.enlace.url}>{a.enlace.texto}</a></div></div>)}</div></div></section>
+  {d.experiencia && <section class="seccion"><div class="contenedor dos"><Image class="ambiente" src={d.experiencia.foto} alt={d.experiencia.fotoAlt} widths={[480, 900]} sizes="(min-width: 58rem) 42vw, 100vw" /><div class="pila" style="align-self:center"><p class="antetitulo">Experiencia realizada</p><h2>{d.experiencia.titulo}</h2><p>{d.experiencia.texto}</p></div></div></section>}
+  <section class="seccion"><div class="contenedor dos">
+    <div><h2>Marcas para empezar</h2><ul class="filas lista">{ms.map((m) => <li><a href={`/marcas/${m.id}`}><span>{m.data.nombre}</span></a><p class="suave">{m.data.especialidad}</p></li>)}</ul></div>
+    <div><h2>Próximos cursos</h2><div style="margin-top:2rem">{fechas.length ? fechas.map((f) => <Fecha sesion={f} breve />) : <p>Todavía no hay fechas publicadas. Podemos preparar una formación para tu equipo.</p>}</div><a class="enlace" href={fechas.length ? '/academia#agenda' : '/academia#a-medida'}>{fechas.length ? 'Ver la agenda completa' : 'Pedir formación para mi equipo'}</a></div>
+  </div></section>
+</Base>
+<style>
+  .preguntas { list-style: none; } .preguntas li { font: 400 semi-condensed clamp(1.35rem, 1.1rem + 1vw, 1.9rem)/1.3 var(--titulares); padding-block: 1.25rem; border-top: 1px solid var(--linea); }
+  .ayudas { margin-top: 2.5rem; } .ayudas > div { display: grid; gap: 0.6rem 3rem; padding-block: 2rem; border-top: 1px solid var(--linea); } .ayudas h3 { font: 400 semi-condensed 1.7rem/1.2 var(--titulares); }
+  @media (min-width: 58rem) { .ayudas > div { grid-template-columns: 0.75fr 1.25fr; } }
+  .lista { margin-top: 2rem; } .lista span { font: 400 semi-condensed 1.6rem/1.2 var(--titulares); }
+</style>

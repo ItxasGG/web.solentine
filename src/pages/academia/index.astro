@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Agenda from '../../components/Agenda.astro';
+import Formulario from '../../components/Formulario.astro';
+import sala from '../../assets/fotos/formacion-sala-solentine.jpg';
+import camillas from '../../assets/fotos/sala-formacion-camillas.jpg';
+import spa from '../../assets/fotos/cabina-spa-menorca.jpg';
+import { fechaLarga, sesiones } from '../../lib/datos';
+const { proximas, pasadas } = await sesiones();
+---
+<Base titulo="Academia Solentine" descripcion="Formación para profesionales de la peluquería, la estética y el spa en Baleares. Consulta las próximas fechas o pide una formación para tu equipo.">
+  <section class="apertura oscura contenedor"><div class="rejilla foto">
+    <div class="titulo"><p class="antetitulo">Academia Solentine</p><h1>Lo que aprendes aquí, lo practicas en tu salón o en cabina</h1></div>
+    <div class="texto"><p class="entradilla">Talleres y formación continua para profesionales, en nuestra sala de Son Ferriol, en línea o en tus instalaciones.</p><div class="acciones"><a class="boton" href="#agenda">{proximas.length ? 'Ver próximas formaciones' : 'Consultar próximas fechas'}</a><a class="boton claro" href="#a-medida">Pedir formación para mi equipo</a></div></div>
+    <Image class="panoramica ambiente" src={sala} alt="Una formadora explica un protocolo junto a la camilla mientras varias profesionales toman notas" widths={[480, 900, 1200]} sizes="(min-width: 84rem) 76rem, 100vw" style="object-position:50% 60%" loading="eager" />
+  </div></section>
+  <section class="seccion" id="agenda"><div class="contenedor"><h2>Próximas formaciones</h2>
+    {proximas.length ? <Agenda sesiones={proximas} /> : <div class="pila" style="margin-top:1.5rem"><p class="entradilla">Estamos preparando las próximas fechas. Dinos qué te interesa y te avisaremos cuando podamos orientarte.</p><a class="boton" href="/contacto?motivo=general">Consultar próximas fechas</a></div>}
+  </div></section>
+  <section class="fondo-suave seccion" id="a-medida"><div class="contenedor dos"><div class="pila"><h2>Una formación para tu equipo</h2><p class="entradilla">No necesitas elegir una fecha de la agenda. Cuéntanos quiénes sois, dónde trabajáis y qué queréis aprender.</p><p>Podemos preparar la sesión en Son Ferriol o desplazarnos a tu salón, centro o spa.</p></div><Formulario motivos={['medida']} /></div></section>
+  <section class="seccion" aria-labelledby="antes"><div class="contenedor"><h2 id="antes">Formaciones que ya hemos hecho</h2>
+    <div class="galeria">
+      <figure><Image class="ambiente" src={spa} alt="Cabina de spa en Menorca con toallas, aceites y camilla" widths={[480, 900, 1400]} sizes="(min-width: 58rem) 55vw, 100vw" /><figcaption><h3>Rituales de spa en Menorca</h3><p>Sandra Bustamante trabajó con el equipo de un hotel resort varios rituales de cabina.</p></figcaption></figure>
+      <figure><Image class="ambiente" src={camillas} alt="Sala de formación con las camillas preparadas" widths={[480, 900]} sizes="(min-width: 58rem) 34vw, 100vw" /><figcaption><h3>Técnica y manipulaciones</h3><p>Práctica de sistemas de trabajo para profesionales de la estética.</p></figcaption></figure>
+      <figure><Image class="ambiente" src={sala} alt="Grupo de profesionales sentadas alrededor de una camilla en la sala Solentine" widths={[480, 900]} sizes="(min-width: 58rem) 34vw, 100vw" /><figcaption><h3>Taller en la sala Solentine</h3><p>Un espacio en Son Ferriol para aprender sistemas de trabajo y tendencias de estética.</p></figcaption></figure>
+    </div>
+    {pasadas.length > 0 && <details class="archivo"><summary>Ver convocatorias finalizadas</summary><ul class="filas">{pasadas.map((s) => <li><a href={s.url}>{s.curso.data.nombre}</a>, {fechaLarga(s.fecha)}</li>)}</ul></details>}
+    <p style="margin-top:3rem">¿Quieres enterarte de las próximas fechas? <a href="/newsletter?interes=academia">Suscríbete a la newsletter profesional</a>.</p>
+  </div></section>
+</Base>
+<style>
+  .galeria { display: grid; gap: 3rem; margin-top: 2.5rem; } .galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; } figcaption { margin-top: 1rem; } summary { font-weight: 650; cursor: pointer; margin-top: 3rem; }
+  @media (min-width: 58rem) { .galeria { grid-template-columns: 1.5fr 1fr; gap: 3.5rem clamp(2rem, 5vw, 5rem); } .galeria figure:first-child { grid-row: span 2; } .galeria figure:first-child img { aspect-ratio: 5 / 4; } .galeria figure:nth-child(2) { width: 85%; } }
+</style>

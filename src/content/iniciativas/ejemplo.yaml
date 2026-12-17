@@ -1,0 +1,9 @@
+publicado: false
+titulo: "PLANTILLA: copia este archivo para añadir un proyecto"
+estado: "objetivo"
+descripcion: "Qué se quiere hacer y por qué. Cambia publicado a true solo con datos confirmados."
+ubicacion: "Isla y lugar"
+fecha: "2027"
+entidades:
+  - "Entidad colaboradora"
+resultados: []

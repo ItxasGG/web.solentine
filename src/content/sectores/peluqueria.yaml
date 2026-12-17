@@ -1,0 +1,38 @@
+orden: 1
+nombre: "Peluquería"
+resumen: "¿Estás pensando en cambiar de coloración o incorporar una nueva línea de cuidado capilar? Te ayudamos a elegirla y a preparar a tu equipo."
+titular: "Cambiar de coloración sin perder el ritmo del salón"
+entrada: "Una línea nueva afecta a la carta, al almacén y a las manos de todo el equipo. Lo preparamos contigo antes de hacer el primer pedido."
+descripcion: "Coloración, cuidado capilar y formación para salones de peluquería de Baleares. Solentine te ayuda a elegir línea y a preparar a tu equipo."
+foto: "../../assets/fotos/davines-manos-cabello.jpg"
+fotoAlt: "Un peluquero revisa con la mano el cabello corto y rubio de una modelo"
+encuadre: "50% 40%"
+preguntaTitulo: "Antes de cambiar, conviene responder a esto"
+pregunta:
+  - "¿Qué servicios de color haces más y cuáles quieres ganar?"
+  - "¿Cuánta gente del equipo aplicará el color nuevo desde la primera semana?"
+  - "¿Qué vas a hacer con el producto que todavía tienes en el almacén?"
+ayudas:
+  - titulo: "Elegir la línea"
+    texto: "Nicolás Montero revisa contigo los servicios del salón y qué gama de Davines encaja en ellos."
+    enlace:
+      texto: "Conocer Davines"
+      url: "/marcas/davines"
+  - titulo: "Probar la coloración vegetal"
+    texto: "Si tu clientela pregunta por el color a base de plantas, Índigo Natural Colors te permite ofrecerlo como servicio propio. La mezcla y los tiempos se aprenden antes, con una formación para el equipo."
+    enlace:
+      texto: "Conocer Índigo Natural Colors"
+      url: "/marcas/indigo-natural-colors"
+  - titulo: "Preparar al equipo"
+    texto: "Puedes reservar plaza en una jornada de la Academia o pedir una formación de coloración para tu salón."
+    enlace:
+      texto: "Pedir formación de peluquería"
+      url: "/academia?especialidad=peluqueria#a-medida"
+marcas:
+  - "davines"
+  - "indigo-natural-colors"
+especialidades:
+  - "peluqueria"
+boton:
+  texto: "Hablar de mi salón"
+  url: "/contacto?negocio=peluqueria"

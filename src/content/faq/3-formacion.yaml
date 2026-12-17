@@ -1,0 +1,15 @@
+orden: 3
+tema: "Formación"
+preguntas:
+  - p: "¿Cómo pido una plaza en un curso?"
+    r: "Entra en la ficha del curso y pulsa «Solicitar plaza». Recibiremos tu solicitud y el equipo te confirmará si la plaza es tuya."
+    enlace:
+      texto: "Ver próximas formaciones"
+      url: "/academia#agenda"
+  - p: "¿Podéis formar a mi equipo en nuestro centro?"
+    r: "Sí. Preparamos formaciones a medida en nuestra sala o en tus instalaciones, aunque no haya fechas publicadas."
+    enlace:
+      texto: "Pedir formación para mi equipo"
+      url: "/academia#a-medida"
+  - p: "¿Recibiré formación al incorporar una marca o un equipo?"
+    r: "Sí. Antes de empezar revisamos qué necesita aprender tu equipo, desde los protocolos hasta el manejo del aparato."

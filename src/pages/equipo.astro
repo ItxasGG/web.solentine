@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { equipo } from '../lib/datos';
+const ps = await equipo();
+---
+<Base titulo="Equipo" descripcion="Las personas de Solentine: formación, asesoría comercial, administración, comunicación y experiencia del cliente. Descubre con quién hablar.">
+  <section class="apertura oscura contenedor"><div class="rejilla ancha"><h1>Sabrás con quién estás hablando</h1><p class="entradilla">Cada persona del equipo te ayuda con una parte de tu trabajo. Si dudas a quién escribir, llama a la oficina y te pasamos.</p></div></section>
+  <section class="seccion"><ul class="contenedor personas">{ps.map((p) => <li><Image class="ambiente" src={p.data.foto} alt={`Retrato de ${p.data.nombre}`} widths={[400, 800]} sizes="(min-width: 58rem) 30vw, (min-width: 40rem) 46vw, 100vw" style={`object-position:${p.data.encuadre}`} /><h2>{p.data.nombre}</h2><p class="suave">{p.data.cargo}</p><p>{p.data.paraQue}</p><a class="enlace" href={`mailto:${p.data.correo}`}>{p.data.correo}</a></li>)}</ul></section>
+</Base>
+<style>.personas { display: grid; gap: 3.5rem clamp(1.5rem, 4vw, 4rem); list-style: none; } img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; } h2 { font-size: 1.8rem; margin: 1.25rem 0 0.2rem; } li p + p { margin-top: 0.75rem; }
+@media (min-width: 40rem) { .personas { grid-template-columns: 1fr 1fr; } } @media (min-width: 58rem) { .personas { grid-template-columns: repeat(3, 1fr); } .personas li:nth-child(3n + 2) { margin-top: 4rem; } }</style>

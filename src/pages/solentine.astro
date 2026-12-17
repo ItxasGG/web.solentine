@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import mar from '../assets/fotos/mediterraneo-embarcadero.jpg';
+import flor from '../assets/fotos/flor-impatiens-capensis.jpg';
+import sede from '../assets/fotos/sede-son-ferriol.jpg';
+import { equipo } from '../lib/datos';
+const ps = await equipo();
+---
+<Base titulo="Nuestra historia" descripcion="Solentine nació en 2020 en Baleares. Conoce el origen del proyecto, de su nombre y del equipo que acompaña a los profesionales de la belleza.">
+  <section class="apertura oscura contenedor"><div class="rejilla ancha"><h1>Un proyecto nacido en 2020, con el Mediterráneo delante</h1><p class="entradilla">Aquel año nos obligó a parar y a decidir cómo queríamos trabajar. De esa reflexión salió Solentine, una distribuidora independiente con experiencia en peluquería y estética.</p></div></section>
+  <Image class="ancho" src={mar} alt="Embarcadero de madera sobre el agua turquesa, con las montañas al fondo" widths={[700, 1200, 1678]} sizes="100vw" />
+  <section class="seccion"><div class="contenedor dos"><Image src={flor} alt="Flor anaranjada de Impatiens capensis" widths={[480, 900, 1300]} sizes="(min-width: 58rem) 42vw, 100vw" /><div class="pila" style="align-self:center"><h2>El sol y una planta</h2><p>El nombre une dos cosas: el sol que nos acompaña en las islas y la solentine, una planta de flor anaranjada que los botánicos llaman <i lang="la">Impatiens capensis</i>.</p><p>Nos gustó porque habla de luz y de plantas, y porque recuerda que detrás de cada producto hay una materia que conviene conocer bien.</p></div></div></section>
+  <section class="seccion"><div class="contenedor dos"><div class="pila" style="align-self:center"><h2>Qué hacemos cada día</h2><p>Trabajamos con salones, centros de estética, clínicas y spas. Probamos los productos, escuchamos qué necesita cada negocio y preparamos a los equipos para trabajar con ellos.</p><p>Nuestra sede está en Son Ferriol. Allí atendemos, formamos y enseñamos los equipos a quien quiere verlos de cerca.</p><a class="enlace" href="/showroom">Visitar el showroom</a></div><Image src={sede} alt="Sede de Solentine, con el logotipo en la pared, plantas y un mostrador verde" widths={[480, 900, 1125]} sizes="(min-width: 58rem) 42vw, 100vw" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 70%" /></div></section>
+  <section class="fondo-suave seccion"><div class="contenedor dos estrecha"><div><h2>El equipo</h2><p style="margin-top:1rem"><a class="enlace" href="/equipo">Ver con quién hablar</a></p></div><ul class="filas">{ps.map((p) => <li><h3>{p.data.nombre}</h3><p>{p.data.cargo}</p></li>)}</ul></div></section>
+  <section class="seccion"><div class="contenedor"><div class="pila"><h2>Y un caballito de mar</h2><p class="entradilla">Posi cuenta, con sus palabras, por qué nos importa la posidonia.</p><a class="enlace" href="/belleza-con-proposito">Conoce a Posi</a></div></div></section>
+</Base>
+<style>.ancho { width: 100%; max-height: 38rem; object-fit: cover; } .dos > img { width: 100%; } .ancho + .seccion { padding-top: var(--aire); }</style>

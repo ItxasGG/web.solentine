@@ -1,0 +1,16 @@
+publicado: true
+nombre: "Descubre More Inside"
+especialidad: "peluqueria"
+resumen: "Sesión para conocer la línea More Inside y aplicarla al peinado y al acabado."
+dirigida: "Profesionales de peluquería."
+docente: "nicolas-montero"
+modalidad: "presencial"
+lugar: "Sala Solentine, Carrer de Plató, 19, Son Ferriol"
+isla: "Mallorca"
+marcas:
+  - "davines"
+convocatorias:
+  - id: "descubre-more-inside-2027-04-26"
+    fecha: "2027-04-26"
+  - id: "descubre-more-inside-2027-10-25"
+    fecha: "2027-10-25"

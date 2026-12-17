@@ -1,0 +1,13 @@
+publicado: true
+nombre: "Peinados sociales y recogidos"
+especialidad: "peluqueria"
+resumen: "Sesión de peinados y recogidos para eventos."
+dirigida: "Profesionales de peluquería."
+docente: "nicolas-montero"
+modalidad: "presencial"
+lugar: "Sala Solentine, Carrer de Plató, 19, Son Ferriol"
+isla: "Mallorca"
+marcas: []
+convocatorias:
+  - id: "peinados-sociales-y-recogidos-2027-09-27"
+    fecha: "2027-09-27"

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import { contacto } from '../config/sitio';
+---
+<Base titulo="Servicio técnico en Baleares" descripcion="Servicio técnico local para la aparatología estética de tu centro. Cuéntanos qué modelo tienes y qué ocurre.">
+  <section class="apertura contenedor"><div class="dos">
+    <div class="pila"><h1>Cuando un equipo falla, llámanos</h1><p class="entradilla">Contamos con servicio técnico local en las islas. Dinos qué modelo tienes y qué ocurre para que la persona adecuada pueda ayudarte.</p>
+      <p><a class="boton" href={`tel:${contacto.oficina.tel}`}>Llamar al {contacto.oficina.texto}</a></p>
+      <h2 style="margin-top:3.5rem">Antes de escribir</h2>
+      <ul class="filas" style="margin-top:1.5rem"><li>Busca la marca y el modelo en la placa del equipo.</li><li>Apunta el mensaje que aparece en pantalla, si hay alguno.</li><li>Deja de utilizarlo si notas calor, olor o un ruido extraño.</li></ul>
+      <p style="margin-top:2rem">¿Quieres conocer un equipo nuevo? <a href="/showroom#solicitar">Solicita una demostración</a>.</p></div>
+    <div><Formulario motivos={['tecnica']} /></div>
+  </div></section>
+</Base>

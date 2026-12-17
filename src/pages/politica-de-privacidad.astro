@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { contacto } from '../config/sitio';
+/* Texto legal. Los datos de contacto salen de src/config/sitio.ts */
+---
+<Base titulo="Política de privacidad" descripcion="Cómo trata Solentine los datos que envías desde la web." ocultar cierre={false}><section class="apertura contenedor prosa"><h1>Política de privacidad</h1>
+<p>El responsable del tratamiento es SOMOSCAYA S.L., con nombre comercial Solentine Cosmética. Puedes escribir a <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>.</p>
+<h2>Consultas y solicitudes</h2><p>Usamos los datos del formulario para responder a tu consulta, preparar una demostración o gestionar tu solicitud de formación. Enviar una consulta no te suscribe a la newsletter.</p>
+<h2>Newsletter</h2><p>Solo te enviaremos la newsletter si la solicitas y confirmas tu correo. Los temas son opcionales. Podrás cambiarlos o darte de baja desde cada envío.</p>
+<h2>Tus derechos</h2><p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, oponerte a su uso, limitarlo o solicitar su portabilidad. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
+</section></Base>

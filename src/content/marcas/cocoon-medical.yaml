@@ -1,0 +1,16 @@
+publicado: false
+orden: 7
+nombre: "Cocoon Medical"
+grupo: "tecnologia"
+relacion: "PENDIENTE"
+especialidad: "Tecnología láser"
+resumen: "PENDIENTE"
+negocios:
+  - "Clínicas"
+  - "Centros de estética"
+incorporar:
+  - "Elysion Pro"
+formacion: "PENDIENTE"
+foto: "../../assets/equipos/elysion-pro.jpg"
+fotoAlt: "Equipo Elysion Pro"
+encuadre: "50% 50%"

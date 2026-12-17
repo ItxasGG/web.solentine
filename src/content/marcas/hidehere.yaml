@@ -1,0 +1,23 @@
+publicado: true
+orden: 2
+nombre: "Hidehere"
+grupo: "estetica"
+relacion: "Solentine es distribuidor y partner oficial de Hidehere en las Islas Baleares."
+especialidad: "Cosmética coreana para el cuidado facial"
+resumen: "Marca coreana de cuidado facial. Reúne limpieza, tónico, sérums, cremas, mascarilla y protección solar en formatos de 25 ml."
+negocios:
+  - "Centros de estética"
+  - "Hoteles y spas"
+lineas:
+  - "Hyaluronic"
+  - "Vita Elixir"
+  - "Cica Care"
+incorporar:
+  - "Limpieza y tónico: Green Tea Collagen Gel Cleanser y Cica Care Toner Emulsion"
+  - "Sérums, cremas y contorno de ojos de las líneas Hyaluronic, Vita Elixir y Cica Care"
+  - "Mascarilla de noche Collagen Sleeping Mask y protector solar Cica Care Sun Protector"
+formacion: "Cuéntanos qué necesita tu equipo y preparamos contigo la formación."
+foto: "../../assets/fotos/hidehere-envase.jpg"
+fotoAlt: "Envase blanco de Hidehere con boquilla, sobre un fondo gris claro"
+encuadre: "50% 70%"
+proporcion: "16 / 10"

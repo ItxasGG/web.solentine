@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SinFoto from '../../components/SinFoto.astro';
+import { marcas } from '../../lib/datos';
+const ms = await marcas();
+const grupos = [
+  { id: 'capilar', t: 'Cuidado capilar', p: 'Coloración, cuidado y acabado para el salón.' },
+  { id: 'estetica', t: 'Estética facial y corporal', p: 'Cosmética para centros, clínicas y spas.' },
+  { id: 'tecnologia', t: 'Tecnología', p: 'Equipos que puedes conocer antes de decidir.' },
+] as const;
+---
+<Base titulo="Marcas" descripcion="Davines, Hidehere, Ferrari Professional, Índigo Natural Colors, Ballancer y SISNEO: las firmas que Solentine trabaja en Baleares.">
+  <section class="apertura oscura contenedor"><div class="rejilla ancha"><h1>Elegir una marca es elegir cómo vas a trabajar</h1><p class="entradilla">Somos partner oficial de Davines en las Islas Baleares. Trabajamos también con otras firmas que hemos elegido para completar el trabajo en el salón y en cabina.</p></div></section>
+  {grupos.map((g) => (
+    <section class="seccion" id={g.id}><div class="contenedor dos estrecha">
+      <div class="lado"><h2>{g.t}</h2><p style="margin-top:1rem">{g.p}</p></div>
+      <div class="fichas">{ms.filter((m) => m.data.grupo === g.id).map((m) => (
+        <article>{m.data.foto ? <Image src={m.data.foto} alt={m.data.fotoAlt} widths={[480, 900, 1200]} sizes="(min-width: 58rem) 50vw, 100vw" style={`object-position:${m.data.encuadre}`} /> : <SinFoto lineas={m.data.lineas} proporcion="16 / 10" />}<h3><a href={`/marcas/${m.id}`}>{m.data.nombre}</a></h3><p>{m.data.resumen}</p><a class="enlace" href={`/marcas/${m.id}`}>Ver la ficha<span class="solo-lectores"> de {m.data.nombre}</span></a></article>))}</div>
+    </div></section>))}
+</Base>
+<style>
+  @media (min-width: 58rem) { .lado { position: sticky; top: 2rem; align-self: start; } .fichas article:nth-child(even) { width: 72%; margin-left: auto; } }
+  .fichas { display: grid; gap: 4rem; } .fichas img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; } .fichas article:nth-child(even) img { aspect-ratio: 4 / 3; }
+  .fichas h3 { font: 400 semi-condensed 2.1rem/1.15 var(--titulares); margin: 1.25rem 0 0.5rem; } .fichas h3 a { text-decoration: none; } .fichas h3 a:hover { text-decoration: underline; text-decoration-color: var(--coral); }
+</style>

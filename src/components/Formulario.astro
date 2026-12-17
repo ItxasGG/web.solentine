@@ -1,0 +1,126 @@
+---
+/** Formulario único de consultas. Recibe los motivos que debe ofrecer; los campos están en src/config/motivos.ts. */
+import { motivo as buscar, type Campo } from '../config/motivos';
+import { contacto, destinos, servicios } from '../config/sitio';
+import { equipos, marcas } from '../lib/datos';
+import { getEntry } from 'astro:content';
+interface Props { motivos: string[]; convocatorias?: { v: string; t: string; estado?: string }[] }
+const { motivos, convocatorias = [] } = Astro.props;
+const lista = motivos.map(buscar);
+const uid = `f-${motivos[0]}`;
+const decisiones = (await getEntry('asesoramiento', 'general'))!.data.decisiones;
+const fuentes: Record<string, { v: string; t: string; estado?: string }[]> = {
+  marcas: (await marcas()).map((m) => ({ v: m.id, t: m.data.nombre })),
+  equipos: [{ v: 'orientacion', t: 'Necesito orientación' }, ...(await equipos()).map((e) => ({ v: e.id, t: e.data.nombre }))],
+  convocatorias, decisiones: decisiones.map((d) => ({ v: d, t: d })),
+};
+const opciones = (c: Campo) => typeof c.opciones === 'string' ? fuentes[c.opciones] : c.opciones ?? [];
+const conectado = Boolean(servicios.consultas);
+const elegible = lista.length > 1 && !convocatorias.length;
+---
+<form class="formulario consulta" novalidate data-url={conectado ? `${servicios.consultas}/consultas` : ''} data-destinos={JSON.stringify(destinos)}>
+  {elegible && (
+    <div class="campo"><label for={`${uid}-motivo`}>¿En qué podemos ayudarte?</label>
+      <select id={`${uid}-motivo`} data-elegir-motivo>{lista.map((m) => <option value={m.id}>{m.etiqueta}</option>)}</select>
+    </div>
+  )}
+  {lista.map((m, i) => (
+    <fieldset data-motivo={m.id} data-asunto={m.asunto} data-exito={m.exito} data-boton={m.boton} disabled={i > 0} hidden={i > 0}>
+      <legend class="solo-lectores">{m.etiqueta}</legend>
+      {m.campos.map((c) => { const id = `${uid}-${m.id}-${c.id}`; const ops = opciones(c); return (
+        <div class="campo">
+          <label for={id}>{c.etiqueta}{!c.obligatorio && <span class="opcional"> (opcional)</span>}</label>
+          {c.tipo === 'textarea' ? <textarea id={id} name={c.id} rows="4" required={c.obligatorio} aria-describedby={`${id}-e`} data-error={c.error} />
+            : c.tipo === 'select' ? <select id={id} name={c.id} required={c.obligatorio} aria-describedby={`${id}-e`} data-error={c.error}><option value="">{c.obligatorio ? 'Elige una opción' : 'Sin indicar'}</option>{ops.map((o) => <option value={o.v} data-estado={(o as { estado?: string }).estado}>{o.t}</option>)}</select>
+            : <input id={id} name={c.id} type={c.tipo === 'contacto' ? 'text' : c.tipo} data-tipo={c.tipo} required={c.obligatorio} autocomplete={c.autocomplete} min={c.tipo === 'number' ? 1 : undefined} inputmode={c.tipo === 'number' ? 'numeric' : undefined} aria-describedby={`${c.ayuda ? `${id}-a ` : ''}${id}-e`} data-error={c.error} />}
+          {c.ayuda && <p class="nota" id={`${id}-a`}>{c.ayuda}</p>}
+          <p class="error" id={`${id}-e`}></p>
+        </div>); })}
+    </fieldset>
+  ))}
+  <div class="trampa" aria-hidden="true"><label>No rellenes este campo <input name="web_empresa" tabindex="-1" autocomplete="off" /></label></div>
+  <p class="nota">Usaremos tus datos solo para responder a esta consulta. No te suscribiremos a la newsletter. <a href="/politica-de-privacidad">Información de privacidad</a></p>
+  <div><button class="boton" type="submit">{lista[0].boton}</button></div>
+  {!conectado && <p class="nota">Al pulsar el botón se abrirá tu aplicación de correo con la consulta preparada. Tendrás que enviarla desde allí.</p>}
+  <div class="mensaje" role="status" tabindex="-1" hidden></div>
+  <noscript><p class="mensaje">Para usar el formulario necesitas JavaScript. También puedes escribir a <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a> o llamar al {contacto.oficina.texto}.</p></noscript>
+</form>
+<script>
+  import { contacto } from '../config/sitio';
+  type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  const esCorreo = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const esTelefono = (v: string) => v.replace(/\D/g, '').length >= 9 && /^[\d\s+().-]+$/.test(v);
+  document.querySelectorAll<HTMLFormElement>('form.consulta').forEach((form) => {
+    const grupos = [...form.querySelectorAll<HTMLFieldSetElement>('[data-motivo]')];
+    const elegir = form.querySelector<HTMLSelectElement>('[data-elegir-motivo]');
+    const boton = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const aviso = form.querySelector<HTMLElement>('.mensaje')!;
+    const activo = () => grupos.find((g) => !g.disabled)!;
+    const controles = (g: Element) => [...g.querySelectorAll<Control>('[name]')];
+    const limpiar = (c: Control) => { c.removeAttribute('aria-invalid'); document.getElementById(`${c.id}-e`)!.textContent = ''; };
+    const cambiar = (id: string) => {
+      const antes = activo(); const ahora = grupos.find((g) => g.dataset.motivo === id);
+      if (!ahora || ahora === antes) return;
+      // Lo que ya se ha escrito pasa al nuevo motivo: no se pide dos veces.
+      const valores = new Map(controles(antes).map((c) => [c.name, c.value]));
+      grupos.forEach((g) => { g.disabled = g.hidden = g !== ahora; });
+      controles(ahora).forEach((c) => { if (!c.value && valores.get(c.name)) c.value = valores.get(c.name)!; limpiar(c); });
+      boton.textContent = ahora.dataset.boton!; if (elegir) elegir.value = id; aviso.hidden = true;
+    };
+    elegir?.addEventListener('change', () => cambiar(elegir.value));
+    // Datos que llegan en el enlace: ?motivo=marca&marca=davines
+    const params = new URLSearchParams(location.search);
+    if (params.get('motivo')) cambiar(params.get('motivo')!);
+    const poner = (nombre: string, valor: string) => grupos.forEach((g) => controles(g).filter((c) => c.name === nombre).forEach((c) => {
+      if (!(c instanceof HTMLSelectElement) || [...c.options].some((o) => o.value === valor)) c.value = valor; }));
+    params.forEach((v, k) => { if (k !== 'motivo' && k !== 'web_empresa') poner(k, v); });
+    // En los cursos, la convocatoria elegida decide si se pide plaza o aviso.
+    const segunFecha = () => { const s = activo().querySelector<HTMLSelectElement>('[name=convocatoria]'); const e = s?.selectedOptions[0]?.dataset.estado; if (e) { const v = s!.value; cambiar(e === 'completa' ? 'aviso' : 'plaza'); poner('convocatoria', v); } };
+    form.addEventListener('change', (e) => { const c = e.target as Control; if (c.name === 'convocatoria') segunFecha(); if (c.name === 'equipo') conservar(); });
+    document.querySelectorAll<HTMLElement>('[data-convocatoria]').forEach((b) => b.addEventListener('click', () => { poner('convocatoria', b.dataset.convocatoria!); segunFecha(); }));
+    segunFecha();
+    // Mantiene el equipo elegido al pasar entre el showroom y el asesoramiento.
+    function conservar() {
+      const v = activo().querySelector<HTMLSelectElement>('[name=equipo]')?.value;
+      document.querySelectorAll<HTMLAnchorElement>('a[data-conservar-equipo]').forEach((a) => { const u = new URL(a.href); if (v) u.searchParams.set('equipo', v); else u.searchParams.delete('equipo'); a.href = u.href; });
+    }
+    conservar();
+
+    const validar = (c: Control) => {
+      const v = c.value.trim(); const t = (c as HTMLElement).dataset.tipo; let mal = false;
+      if (!v) mal = c.required;
+      else if (t === 'email') mal = !esCorreo(v); else if (t === 'tel') mal = !esTelefono(v);
+      else if (t === 'contacto') mal = !esCorreo(v) && !esTelefono(v); else if (t === 'number') mal = !(Number(v) >= 1);
+      if (t === 'number' && (c as HTMLInputElement).validity.badInput) mal = true;
+      document.getElementById(`${c.id}-e`)!.textContent = mal ? c.dataset.error || 'Revisa este campo.' : '';
+      if (mal) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+      return !mal;
+    };
+    form.addEventListener('focusout', (e) => { const c = e.target as Control; if (c.getAttribute?.('aria-invalid')) validar(c); });
+    const decir = (texto: string, fallo = false, enlace?: string) => {
+      aviso.className = `mensaje${fallo ? ' fallo' : ''}`; aviso.textContent = texto; aviso.hidden = false;
+      if (enlace) { const a = document.createElement('a'); a.href = enlace; a.textContent = 'Abrir el correo preparado'; const p = document.createElement('p'); p.append(a); aviso.append(p); }
+      aviso.focus();
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); aviso.hidden = true;
+      const g = activo(); const cs = controles(g); const malos = cs.filter((c) => !validar(c));
+      if (malos.length) return malos[0].focus();
+      const campos = Object.fromEntries(cs.filter((c) => c.value.trim()).map((c) => [c.name, c.value.trim()]));
+      const legible = cs.filter((c) => c.value.trim()).map((c) => `${form.querySelector(`label[for="${c.id}"]`)!.firstChild!.textContent}: ${c instanceof HTMLSelectElement ? c.selectedOptions[0].text : c.value.trim()}`);
+      const destinos = JSON.parse(form.dataset.destinos!); const id = g.dataset.motivo!; const destino = destinos[id] ?? destinos.general;
+      const seleccion = g.querySelector<HTMLSelectElement>('[name=convocatoria],[name=marca],[name=equipo]')?.selectedOptions[0];
+      const asunto = g.dataset.asunto + (seleccion?.value ? `: ${seleccion.text}` : '');
+      const correo = `mailto:${destino}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(legible.join('\n'))}`;
+      if (!form.dataset.url) { location.href = correo; return decir('Hemos preparado el correo, pero todavía no se ha enviado. Revísalo y envíalo desde tu aplicación.', false, correo); }
+      boton.disabled = true;
+      try {
+        const r = await fetch(form.dataset.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ motivo: id, asunto, destino, campos, resumen: legible, pagina: location.pathname, trampa: (form.elements.namedItem('web_empresa') as HTMLInputElement).value }) });
+        const d = await r.json(); if (!r.ok || d.ok !== true) throw new Error();
+        form.reset(); decir(g.dataset.exito!);
+        if (elegir) { elegir.value = id; }
+      } catch { decir(`No hemos podido enviar la consulta. Tus datos siguen en el formulario. Puedes intentarlo otra vez, llamar al ${contacto.oficina.texto} o enviarla por correo.`, true, correo); }
+      finally { boton.disabled = false; }
+    });
+  });
+</script>

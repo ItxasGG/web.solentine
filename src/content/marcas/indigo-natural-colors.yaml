@@ -1,0 +1,17 @@
+publicado: true
+orden: 3
+nombre: "Índigo Natural Colors"
+grupo: "capilar"
+relacion: "Solentine distribuye Índigo Natural Colors en las Islas Baleares."
+especialidad: "Coloración vegetal"
+resumen: "Coloración a base de plantas y semillas, creada y formulada en España para uso exclusivo en salones profesionales."
+negocios:
+  - "Salones de peluquería"
+incorporar:
+  - "Un servicio de coloración vegetal diferenciado del color que ya trabajas"
+  - "Una alternativa para la clientela que pregunta por el color a base de plantas"
+formacion: "La coloración vegetal tiene sus propios tiempos y mezclas. Organizamos la formación con tu equipo antes de que incluyas el servicio en la carta."
+foto: "../../assets/fotos/indigo-pigmentos.jpg"
+fotoAlt: "Envase de Índigo rodeado de especias, semillas y romero"
+encuadre: "50% 50%"
+web: "https://indigonaturalcolors.com/"

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SinFoto from '../../components/SinFoto.astro';
+import Fecha from '../../components/Fecha.astro';
+import { equipos, marcas, sesiones } from '../../lib/datos';
+export async function getStaticPaths() { return (await marcas()).map((m) => ({ params: { id: m.id }, props: { m } })); }
+const { m } = Astro.props; const d = m.data;
+const aparatos = (await equipos()).filter((e) => e.data.marca?.id === m.id);
+const fechas = (await sesiones()).proximas.filter((s) => s.curso.data.marcas.some((x) => x.id === m.id)).slice(0, 3);
+const contacto = `/contacto?motivo=marca&marca=${m.id}`;
+---
+<Base titulo={`${d.nombre} en Baleares`} descripcion={`${d.especialidad} para profesionales. ${d.relacion}`}>
+  <section class="apertura oscura contenedor"><div class="rejilla foto plana">
+    <div class="titulo"><p class="antetitulo"><a href="/marcas">Marcas</a></p><h1>{d.nombre}</h1></div>
+    <div class="texto"><p class="entradilla">{d.resumen}</p><div class="acciones"><a class="boton" href={contacto}>Me interesa esta marca</a>{d.web && <a class="enlace" href={d.web} rel="noopener">Web del fabricante</a>}</div></div>
+    {d.foto ? <Image class="panoramica" src={d.foto} alt={d.fotoAlt} widths={[480, 900, 1300, 2000]} sizes="(min-width: 84rem) 76rem, 100vw" style={`object-position:${d.encuadre}${d.proporcion ? `;aspect-ratio:${d.proporcion}` : ''}`} loading="eager" /> : <SinFoto class="panoramica" lineas={d.lineas} />}
+  </div></section>
+  <section class="seccion"><div class="contenedor"><dl class="ficha">
+    <div><dt>Especialidad</dt><dd>{d.especialidad}</dd></div>
+    <div><dt>Para quién</dt><dd>{d.negocios.join(', ')}</dd></div>
+    <div><dt>Qué puedes incorporar</dt><dd><ul>{d.incorporar.map((i) => <li>{i}</li>)}</ul></dd></div>
+    <div><dt>Formación</dt><dd><p>{d.formacion}</p><a class="enlace" href="/academia#a-medida">Pedir formación para mi equipo</a></dd></div>
+    <div><dt>En Baleares</dt><dd>{d.relacion}</dd></div>
+  </dl></div></section>
+  {(aparatos.length > 0 || fechas.length > 0) && <section class="seccion"><div class="contenedor">
+    {aparatos.length > 0 && <><h2>Equipos</h2><div class="aparatos">{aparatos.map((e) => <article><Image src={e.data.foto} alt={e.data.fotoAlt} widths={[400, 800]} sizes="(min-width: 46rem) 42vw, 100vw" /><h3>{e.data.nombre}</h3><a class="enlace" href={`/aparatologia#${e.id}`}>Ver el equipo<span class="solo-lectores"> {e.data.nombre}</span></a></article>)}</div></>}
+    {fechas.length > 0 && <><h2>Próximos cursos relacionados</h2><div style="margin-top:2rem;max-width:44rem">{fechas.map((f) => <Fecha sesion={f} breve />)}</div></>}
+  </div></section>}
+</Base>
+<style>
+  .ficha > div { display: grid; gap: 0.5rem 3rem; padding-block: 1.75rem; border-top: 1px solid var(--linea); } dt { font: 400 semi-condensed 1.5rem/1.25 var(--titulares); } dd { margin: 0; } dd ul { padding-left: 1.2rem; }
+  @media (min-width: 58rem) { .ficha > div { grid-template-columns: 0.75fr 1.25fr; } }
+  .aparatos { display: grid; gap: 2rem; margin-top: 2rem; } .aparatos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; } .aparatos h3 { margin-top: 1rem; } @media (min-width: 46rem) { .aparatos { grid-template-columns: 1fr 1fr; } }
+</style>

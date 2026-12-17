@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import { articulos } from '../lib/datos';
+const d = (await getEntry('asesoramiento', 'general'))!.data;
+const gestion = (await articulos()).filter((a) => ['gestion', 'equipos'].includes(a.data.tema)).slice(0, 3);
+---
+<Base titulo="Asesoramiento empresarial" descripcion="Antes de ampliar tu carta de servicios, revisamos contigo el coste por sesión, el tiempo de cabina y las citas que puedes atender.">
+  <section class="apertura oscura contenedor"><div class="rejilla ancha"><h1>¿Te compensa incorporar este servicio a tu centro?</h1><div class="pila"><p class="entradilla">Antes de ampliar tu carta de servicios, revisamos contigo cuánto cuesta cada sesión, cuánto tiempo ocupa y cuántas citas puedes atender con el equipo que tienes.</p><a class="boton" href="#formulario">Hablar sobre mi negocio</a></div></div></section>
+  <section class="seccion"><div class="contenedor voces">{d.ejemplos.map((e) => <div><h2>{e.negocio}</h2><p>{e.consulta}</p></div>)}<p class="nota">Son ejemplos de preguntas que puedes traer a la consulta.</p></div></section>
+  <section class="seccion"><div class="contenedor dos estrecha"><h2>Qué podemos revisar</h2><ul class="filas revisar">{d.revisiones.map((r) => <li><h3>{r.titulo}</h3><p>{r.texto}</p></li>)}</ul></div></section>
+  <section class="fondo-tinta seccion"><div class="contenedor">
+    <div class="dos estrecha"><div><p class="antetitulo">Un ejemplo práctico</p><h2 style="margin-top:0.75rem">{d.caso.titulo}</h2></div><p class="entradilla">{d.caso.entrada}</p></div>
+    <ol class="caso">{d.caso.pasos.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
+    <p class="entradilla cierre">{d.caso.cierre}</p></div></section>
+  <section class="seccion" id="formulario"><div class="contenedor dos">
+    <div class="pila"><h2>Hablar sobre mi negocio</h2><p>Cuéntanos qué decisión tienes entre manos. No hace falta que envíes cifras ni documentos en este primer contacto.</p>
+      <ul class="filas" style="margin-top:2.5rem"><li><a class="enlace" data-conservar-equipo href="/showroom#solicitar">Probar el equipo en el showroom</a></li><li><a class="enlace" href="/academia#a-medida">Pedir formación para mi equipo</a></li>{gestion.map((a) => <li><p class="nota">Artículo</p><a href={`/post/${a.id}`}>{a.data.titulo}</a></li>)}</ul></div>
+    <Formulario motivos={['asesoramiento']} /></div></section>
+</Base>
+<style>
+  .voces { display: grid; gap: 2.5rem; } .voces > div { border-top: 3px solid var(--coral); padding-top: 1.25rem; } .voces h2 { font: 500 0.85rem/1.4 var(--texto); letter-spacing: 0.07em; } .voces div p { font: 400 semi-condensed 1.45rem/1.35 var(--titulares); margin-top: 0.75rem; }
+  @media (min-width: 58rem) { .voces { grid-template-columns: 1.2fr 1fr 1fr; gap: 3rem; } .voces > div:nth-child(2) { margin-top: 3rem; } .voces > div:nth-child(3) { margin-top: 6rem; } .voces .nota { grid-column: 1 / -1; } .revisar { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; } .revisar li:nth-last-child(2) { border-bottom: 1px solid var(--linea); } }
+  .caso { list-style: none; margin-top: 3.5rem; counter-reset: c; } .caso li { counter-increment: c; display: grid; gap: 0.5rem 3rem; padding-block: 1.75rem; border-top: 1px solid #ffffff45; } .caso h3 { font: 400 semi-condensed clamp(1.45rem, 1.2rem + 1vw, 2rem)/1.2 var(--titulares); } .cierre { margin-top: 2rem; max-width: 56ch; }
+  @media (min-width: 58rem) { .caso li { grid-template-columns: 0.75fr 1.25fr; } }
+</style>

@@ -1,0 +1,18 @@
+orden: 2
+tema: "Probar un equipo y recibir asistencia"
+preguntas:
+  - p: "¿Cómo puedo probar un equipo?"
+    r: "Solicita una demostración desde la página del showroom. Dinos qué modelo te interesa o elige «Necesito orientación». Te contactaremos para concretar la visita."
+    enlace:
+      texto: "Solicitar una demostración"
+      url: "/showroom#solicitar"
+  - p: "¿Cómo contacto con el servicio técnico?"
+    r: "Rellena el formulario de asistencia con el modelo y lo que ocurre, o llama a la oficina. Contamos con servicio técnico local en las islas."
+    enlace:
+      texto: "Necesito asistencia técnica"
+      url: "/servicio-tecnico"
+  - p: "¿Me ayudáis a valorar la inversión?"
+    r: "Sí. Revisamos contigo el coste por sesión, la disponibilidad de cabina y la demanda prevista."
+    enlace:
+      texto: "Ver el asesoramiento empresarial"
+      url: "/asesoramiento-empresarial"

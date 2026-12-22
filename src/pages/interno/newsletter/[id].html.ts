@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 export const GET: APIRoute = async ({ params }) => {
   const ed = (await getEntry('ediciones', params.id!))!.data;
-  const reales = (await sesiones()).proximas.filter((s) => s.curso.collection === 'formaciones');
+  const reales = (await sesiones()).proximas.filter((s) => s.curso.collection === 'formaciones' && s.enBaleares);
   const html = correoNewsletter(ed, { base: '', sesiones: reales, logo: (await getImage({ src: logo, width: 400, format: 'png' })).src, posi: (await getImage({ src: posi, width: 260, format: 'png' })).src, urlPreferencias: '{{url_preferencias}}', urlBaja: '{{url_baja}}' });
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 };

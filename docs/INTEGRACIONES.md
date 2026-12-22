@@ -7,7 +7,7 @@ La web no necesita claves. Copia `.env.example` como `.env` y escribe las direcc
 La web envía `POST {url}/consultas` en JSON:
 
 ```json
-{ "motivo": "demostracion", "asunto": "Solicitud de demostración: Mesolux", "destino": "info@solentine.es",
+{ "motivo": "demostracion", "asunto": "Solicitud de demostración: Mesolux", "destino": "oficina@solentine.es",
   "campos": { "equipo": "mesolux", "nombre": "…", "contacto": "…" }, "resumen": ["Nombre: …"], "pagina": "/showroom", "trampa": "" }
 ```
 

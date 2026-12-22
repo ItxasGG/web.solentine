@@ -6,7 +6,8 @@ import { dia, mesLargo, type Sesion } from '../lib/datos';
 interface Props { sesiones: Sesion[] }
 const { sesiones } = Astro.props;
 const meses = [...new Set(sesiones.map((s) => s.fecha.slice(0, 7)))];
-const islas = [...new Set(sesiones.map((s) => s.curso.data.modalidad === 'online' ? 'online' : s.curso.data.isla!))].filter(Boolean);
+const islas = [...new Set(sesiones.filter((s) => s.enBaleares).map((s) => s.curso.data.modalidad === 'online' ? 'online' : s.curso.data.isla!))].filter(Boolean);
+const ciudades = [...new Set(sesiones.flatMap((s) => s.ciudad ?? []))].sort((a, b) => a.localeCompare(b, 'es'));
 const temas = [...new Set(sesiones.map((s) => s.curso.data.especialidad))];
 const semanas = (mes: string) => {
   const [a, m] = mes.split('-').map(Number); const total = new Date(Date.UTC(a, m, 0)).getUTCDate(); const hueco = (new Date(Date.UTC(a, m - 1, 1)).getUTCDay() + 6) % 7;
@@ -19,7 +20,12 @@ const en = (mes: string, d: number) => sesiones.filter((s) => s.fecha === `${mes
   <aside>
     <form class="filtros" aria-label="Filtrar la agenda">
       {temas.length > 1 && <div class="filtro"><label for="a-tema">Especialidad</label><select id="a-tema" name="especialidad"><option value="">Todas</option>{temas.map((t) => <option value={t}>{especialidades[t]}</option>)}</select></div>}
-      {islas.length > 1 && <div class="filtro"><label for="a-isla">Lugar</label><select id="a-isla" name="isla"><option value="">Todos</option>{islas.map((i) => <option value={i}>{i === 'online' ? 'En línea' : i}</option>)}</select></div>}
+      {(islas.length > 1 || ciudades.length > 0) && <div class="filtro"><label for="a-donde">Dónde</label><select id="a-donde" name="donde">
+        <option value="baleares" selected>En Baleares</option>
+        {islas.length > 1 && <optgroup label="Baleares">{islas.map((i) => <option value={i}>{i === 'online' ? 'En línea' : i}</option>)}</optgroup>}
+        {ciudades.length > 0 && <optgroup label="Otras ciudades de España"><option value="peninsula">Todas las ciudades</option>{ciudades.map((c) => <option value={c}>{c}</option>)}</optgroup>}
+        <option value="">En todas partes</option>
+      </select></div>}
       {meses.length > 1 && <div class="filtro"><label for="a-mes">Fecha</label><select id="a-mes" name="mes"><option value="">Todo el año</option>{meses.map((m) => <option value={m}>{mesLargo(`${m}-01`)}</option>)}</select></div>}
       <button type="reset" class="enlace limpiar" hidden>Limpiar filtros</button>
     </form>
@@ -27,7 +33,7 @@ const en = (mes: string, d: number) => sesiones.filter((s) => s.fecha === `${mes
       {meses.map((m, i) => (
         <table data-calendario={m} hidden={i > 0}><caption>{mesLargo(`${m}-01`)}</caption>
           <thead><tr>{[['L', 'lunes'], ['M', 'martes'], ['X', 'miércoles'], ['J', 'jueves'], ['V', 'viernes'], ['S', 'sábado'], ['D', 'domingo']].map(([c, n]) => <th scope="col" abbr={n}>{c}</th>)}</tr></thead>
-          <tbody>{semanas(m).map((sem) => <tr>{sem.map((d) => { const hay = d ? en(m, d) : []; return <td>{d && (hay.length ? <a href={`#s-${hay[0].id}`} data-ids={hay.map((s) => s.id).join(' ')} aria-label={`${dia(hay[0].fecha)}: ${hay.map((s) => s.curso.data.nombre).join(', ')}`}>{d}</a> : d)}</td>; })}</tr>)}</tbody></table>))}
+          <tbody>{semanas(m).map((sem) => <tr>{sem.map((d) => { const hay = d ? en(m, d) : []; return <td>{d && (hay.length ? <a href={`#s-${hay[0].id}`} data-ids={hay.map((s) => s.id).join(' ')} data-propias={hay.filter((s) => s.curso.data.organiza === 'solentine').map((s) => s.id).join(' ')} data-mossura={hay.filter((s) => s.curso.id === 'metodo-mossura').map((s) => s.id).join(' ')} class:list={[{ propia: hay.some((s) => s.curso.data.organiza === 'solentine'), mossura: hay.some((s) => s.curso.id === 'metodo-mossura') }]} aria-label={`${dia(hay[0].fecha)}: ${hay.map((s) => `${s.nombre} (${s.lugar})`).join(', ')}`}>{d}</a> : d)}</td>; })}</tr>)}</tbody></table>))}
       {meses.length > 1 && <div class="mover"><button type="button" data-mover="-1">Mes anterior</button><button type="button" data-mover="1">Mes siguiente</button></div>}
     </details>
   </aside>
@@ -43,6 +49,11 @@ const en = (mes: string, d: number) => sesiones.filter((s) => s.fecha === `${mes
   .filtros { display: grid; gap: 1rem; } .filtro label { display: block; font-weight: 650; margin-bottom: 0.35rem; } .limpiar { background: none; border: 0; font: 650 1rem var(--texto); text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; cursor: pointer; justify-self: start; color: inherit; }
   .mes { font: 400 semi-condensed 1.7rem/1.2 var(--titulares); margin: 2.25rem 0 1rem; } summary { font-weight: 650; cursor: pointer; padding-block: 0.5rem; }
   table { width: 100%; border-collapse: collapse; text-align: center; } caption { font: 400 semi-condensed 1.35rem/1.3 var(--titulares); padding-block: 0.75rem; text-align: left; } th { font-weight: 600; font-size: 0.9rem; } td, th { height: 2.75rem; width: 14.28%; } td a { display: grid; place-items: center; height: 2.75rem; background: var(--tinta); color: #fff; text-decoration: none; font-weight: 700; } td a:hover { background: #24495b; }
+  /* Días con formaciones propias de la Academia Solentine */
+  td a.propia { background: #6f8fa3; } td a.propia:hover { background: #5b7a8e; }
+  /* Días con Método Mossura: champán, con número en tinta para que se lea */
+  td a.mossura { background: #f1e0c5; color: var(--tinta); } td a.mossura:hover { background: #e6cfa9; }
+  td a { font-size: 1.2rem; }
   .mover { display: flex; justify-content: space-between; gap: 1rem; } .mover button { background: none; border: 0; font: 600 0.95rem var(--texto); color: inherit; text-decoration: underline; padding: 0.6rem 0; cursor: pointer; } .mover button:disabled { opacity: 0.45; cursor: default; }
   .mas { margin-top: 1.5rem; } .vacio { margin-top: 1.5rem; } .vacio button { margin-top: 1rem; }
   @media (min-width: 58rem) { .agenda { grid-template-columns: 20rem 1fr; } aside { position: sticky; top: 1.5rem; } [data-grupo]:first-of-type .mes { margin-top: 1rem; } }
@@ -57,18 +68,28 @@ const en = (mes: string, d: number) => sesiones.filter((s) => s.fecha === `${mes
     let mes = 0; const verMes = (i: number) => { mes = Math.max(0, Math.min(tablas.length - 1, i)); tablas.forEach((t, n) => { t.hidden = n !== mes; }); botones.forEach((b) => { b.disabled = b.dataset.mover === '1' ? mes === tablas.length - 1 : mes === 0; }); };
     botones.forEach((b) => b.addEventListener('click', () => verMes(mes + Number(b.dataset.mover)))); verMes(0);
     const filtrar = () => {
-      const f = new FormData(form); let n = 0; const filtrado = [...f].some(([, v]) => v); const visibles = new Set<string>();
-      citas.forEach((c) => { const ok = c.dataset.fecha! >= hoy && [...f].every(([k, v]) => !v || c.dataset[k] === v); if (ok) { n++; visibles.add(c.id.slice(2)); } c.hidden = !ok || (!todo && !filtrado && n > INICIALES); });
+      // «En Baleares» es la vista de partida: no cuenta como filtro.
+      const f = new FormData(form); let n = 0; const filtrado = [...f].some(([k, v]) => v && !(k === 'donde' && v === 'baleares')); const visibles = new Set<string>();
+      citas.forEach((c) => { const ok = c.dataset.fecha! >= hoy && [...f].every(([k, v]) => !v || (k === 'donde' ? c.dataset.donde!.split(' ').includes(String(v)) : c.dataset[k] === v)); if (ok) { n++; visibles.add(c.id.slice(2)); } c.hidden = !ok || (!todo && !filtrado && n > INICIALES); });
       mas.hidden = todo || filtrado || n <= INICIALES;
       ag.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => { g.hidden = !g.querySelector('[data-sesion]:not([hidden])'); });
-      ag.querySelectorAll<HTMLAnchorElement>('[data-ids]').forEach((a) => { const id = a.dataset.ids!.split(' ').find((x) => visibles.has(x)); a.style.opacity = id ? '' : '.35'; if (id) a.href = `#s-${id}`; });
+      ag.querySelectorAll<HTMLAnchorElement>('[data-ids]').forEach((a) => { const vis = a.dataset.ids!.split(' ').filter((x) => visibles.has(x)); const propias = a.dataset.propias!.split(' ').filter((x) => visibles.has(x)); const mossura = a.dataset.mossura!.split(' ').filter((x) => visibles.has(x)); const id = mossura[0] ?? propias[0] ?? vis[0]; if (vis.length) { a.classList.toggle('propia', propias.length > 0); a.classList.toggle('mossura', mossura.length > 0); } a.style.opacity = id ? '' : '.35'; a.dataset.fuera = id ? '' : 'si'; if (id) a.href = `#s-${id}`; });
       vacio.hidden = n > 0; limpiar.hidden = !filtrado; ag.querySelector('[data-cuenta]')!.textContent = n === 1 ? '1 fecha' : `${n} fechas`;
       const i = tablas.findIndex((t) => t.dataset.calendario === f.get('mes')); if (i >= 0) verMes(i);
     };
     const desplegar = () => { todo = true; filtrar(); };
     mas.addEventListener('click', () => { const i = citas.findIndex((c) => c.hidden && c.dataset.fecha! >= hoy); desplegar(); citas[i]?.querySelector<HTMLElement>('a')?.focus(); });
-    ag.querySelectorAll('[data-ids]').forEach((a) => a.addEventListener('click', desplegar));
+    // Un día en gris tiene fechas que el filtro oculta: al pulsarlo, se muestran todas y se va a la primera.
+    ag.querySelectorAll<HTMLAnchorElement>('[data-ids]').forEach((a) => a.addEventListener('click', (e) => {
+      if (a.dataset.fuera !== 'si') return desplegar();
+      e.preventDefault(); form.querySelectorAll('select').forEach((s) => { if (s.name !== 'mes') s.value = ''; }); desplegar();
+      const id = a.dataset.ids!.split(' ')[0]; const cita = document.getElementById(`s-${id}`); history.replaceState(null, '', `#s-${id}`);
+      cita?.scrollIntoView({ block: 'start' }); cita?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    }));
     if (location.hash.startsWith('#s-')) todo = true;
+    // ?donde=peninsula abre la agenda con otras ciudades
+    const pedido = new URLSearchParams(location.search).get('donde'); const sel = form.querySelector<HTMLSelectElement>('[name=donde]');
+    if (pedido && sel && [...sel.options].some((o) => o.value === pedido)) sel.value = pedido;
     form.addEventListener('change', filtrar); form.addEventListener('reset', () => setTimeout(filtrar)); ag.querySelector('[data-todas]')!.addEventListener('click', () => form.reset()); filtrar();
   });
 </script>

@@ -7,7 +7,7 @@ export const contacto = {
   region: 'Illes Balears',
   oficina: { texto: '971 760 563', tel: '+34971760563' },
   movil: { texto: '657 795 878', tel: '+34657795878' },
-  correo: 'info@solentine.es',
+  correo: 'oficina@solentine.es',
   horario: ['De lunes a jueves, de 8:30 a 16:30', 'Viernes, de 8:30 a 14:30'],
   mapa: 'https://www.google.com/maps/dir/?api=1&destination=Carrer+de+Plat%C3%B3+19%2C+07198+Son+Ferriol',
   // Escribe el número (formato 34XXXXXXXXX) solo cuando esté comprobado. Vacío = no se muestra.

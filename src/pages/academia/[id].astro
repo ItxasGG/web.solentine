@@ -3,29 +3,32 @@ import { getEntries, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Formulario from '../../components/Formulario.astro';
 import { especialidades } from '../../config/sitio';
-import { fechaLarga, formaciones, hoy, modalidades } from '../../lib/datos';
+import { fechaLarga, formaciones, hoy, lugarDe, modalidades, organizadores } from '../../lib/datos';
 export async function getStaticPaths() { return (await formaciones()).map((c) => ({ params: { id: c.id }, props: { c } })); }
 const { c } = Astro.props; const d = c.data;
 const docente = d.docente && await getEntry(d.docente);
 const ms = (await getEntries(d.marcas)).filter((m) => m.data.publicado); const es = (await getEntries(d.equipos)).filter((e) => e.data.publicado);
 const limite = hoy(); const orden = [...d.convocatorias].sort((a, b) => a.fecha.localeCompare(b.fecha));
 const proximas = orden.filter((x) => x.fecha >= limite); const pasadas = orden.filter((x) => x.fecha < limite);
-const datos = [['A quién va dirigida', d.dirigida], ['Qué podrás practicar', d.practica], ['Docente', docente?.data.nombre], ['Formato', modalidades[d.modalidad]], ['Lugar', d.lugar], ['Isla', d.isla], ['Duración', d.duracion], ['Precio', d.precio]].filter(([, v]) => v);
+// Si hay fechas fuera de Baleares, el lugar se indica en cada fecha y el docente es el de Mallorca.
+const fuera = d.convocatorias.some((x) => x.ciudad); const enIslas = d.convocatorias.some((x) => !x.ciudad);
+const datos = [['Organiza', organizadores[d.organiza]], ['A quién va dirigida', d.dirigida], ['Qué podrás practicar', d.practica], [fuera ? `Docente en ${d.isla}` : 'Docente', enIslas ? docente?.data.nombre : undefined], ['Formato', modalidades[d.modalidad]], ['Lugar', fuera ? undefined : d.lugar], ['Isla', fuera ? undefined : d.isla], ['Duración', d.duracion], ['Precio', d.precio]].filter(([, v]) => v);
+const nombreDe = (x: typeof orden[number]) => x.nombre ?? d.nombre;
 ---
-<Base titulo={d.nombre} descripcion={`${d.nombre}: ${d.resumen[0].toLowerCase()}${d.resumen.slice(1)} Academia Solentine, Baleares.`} ocultar={c.collection !== 'formaciones'}>
-  <section class="apertura oscura contenedor"><div class="rejilla ancha"><div class="pila"><p class="antetitulo"><a href="/academia">Academia</a> · {especialidades[d.especialidad]}</p><h1>{d.nombre}</h1></div><p class="entradilla">{d.resumen}</p></div></section>
+<Base titulo={d.nombre} descripcion={`${d.nombre}: ${d.resumen[0].toLowerCase()}${d.resumen.slice(1)} ${fuera ? 'Fechas en Baleares y en otras ciudades de España.' : 'Academia Solentine, Baleares.'}`} ocultar={c.collection !== 'formaciones'}>
+  <section class="apertura oscura contenedor"><div class="rejilla ancha"><div class="pila"><p class="antetitulo"><a href="/academia">Academia</a> · {especialidades[d.especialidad]}{d.organiza === 'davines' && ' · Davines Education'}</p><h1>{d.nombre}</h1></div><p class="entradilla">{d.resumen}</p></div></section>
   <section class="seccion"><div class="contenedor dos">
     <div><h2>{proximas.length ? 'Fechas' : 'Esta formación'}</h2>
-      {proximas.length > 0 && <ul class="filas convocatorias">{proximas.map((x) => <li data-caduca={x.fecha}><h3>{fechaLarga(x.fecha)}</h3><p class="suave">{x.horario && `${x.horario}, hora de Baleares. `}{x.estado === 'completa' ? 'Plazas completas.' : x.plazas ? `${x.plazas} plazas.` : ''}</p><a class="enlace" href="#solicitar" data-convocatoria={x.id}>{x.estado === 'completa' ? 'Avisadme si queda una plaza' : 'Solicitar plaza'}</a></li>)}</ul>}
-      {pasadas.length > 0 && <div class="pasadas"><h3>Convocatorias finalizadas</h3><ul>{pasadas.map((x) => <li>{fechaLarga(x.fecha)}</li>)}</ul></div>}
+      {proximas.length > 0 && <ul class="filas convocatorias">{proximas.map((x) => <li data-caduca={x.fecha}><h3>{fechaLarga(x.fecha)}</h3><p class="lugar">{x.nombre && `${x.nombre} · `}{lugarDe(c, x)}</p><p class="suave">{x.horario && `${x.horario}, hora de Baleares. `}{x.estado === 'completa' ? 'Plazas completas.' : x.plazas ? `${x.plazas} plazas.` : ''}</p><a class="enlace" href="#solicitar" data-convocatoria={x.id}>{x.estado === 'completa' ? 'Avisadme si queda una plaza' : 'Solicitar plaza'}</a></li>)}</ul>}
+      {pasadas.length > 0 && <div class="pasadas"><h3>Convocatorias finalizadas</h3><ul>{pasadas.map((x) => <li>{fechaLarga(x.fecha)}, {lugarDe(c, x)}</li>)}</ul></div>}
       <dl>{datos.map(([t, v]) => <div><dt>{t}</dt><dd>{v}</dd></div>)}
         {d.programa.length > 0 && <div><dt>Programa</dt><dd><ul>{d.programa.map((p) => <li>{p}</li>)}</ul></dd></div>}
         {(ms.length > 0 || es.length > 0) && <div><dt>Marcas y equipos</dt><dd>{ms.map((m) => <a class="rel" href={`/marcas/${m.id}`}>{m.data.nombre}</a>)}{es.map((e) => <a class="rel" href={`/aparatologia#${e.id}`}>{e.data.nombre}</a>)}</dd></div>}</dl>
     </div>
-    <div class="pila" id="solicitar">{proximas.length ? <><h2>Solicitar plaza</h2><p>Con este formulario recibimos tu solicitud. La plaza es tuya cuando el equipo te la confirme.</p><Formulario motivos={['plaza', 'aviso']} convocatorias={proximas.map((x) => ({ v: x.id, t: `${d.nombre}, ${fechaLarga(x.fecha)}${x.estado === 'completa' ? ' (completa)' : ''}`, estado: x.estado }))} /></> : <><h2>¿Te interesa para tu equipo?</h2><p>Ahora no hay fechas publicadas. Podemos preparar una formación parecida a medida.</p><a class="boton" href={`/academia?especialidad=${d.especialidad}#a-medida`}>Pedir formación para mi equipo</a></>}</div>
+    <div class="pila" id="solicitar">{proximas.length ? <><h2>Solicitar plaza</h2><p>Con este formulario recibimos tu solicitud. La plaza es tuya cuando el equipo te la confirme.</p><Formulario motivos={['plaza', 'aviso']} convocatorias={proximas.map((x) => ({ v: x.id, t: `${nombreDe(x)}, ${fechaLarga(x.fecha)}, ${lugarDe(c, x)}${x.estado === 'completa' ? ' (completa)' : ''}`, estado: x.estado }))} /></> : <><h2>¿Te interesa para tu equipo?</h2><p>Ahora no hay fechas publicadas. Podemos preparar una formación parecida a medida.</p><a class="boton" href={`/academia?especialidad=${d.especialidad}#a-medida`}>Pedir formación para mi equipo</a></>}</div>
   </div></section>
 </Base>
-<style>.convocatorias { margin-block: 1.5rem 2.5rem; } h3::first-letter { text-transform: uppercase; } dl > div { display: grid; grid-template-columns: minmax(8rem, 0.5fr) 1fr; gap: 1rem; padding-block: 0.9rem; border-top: 1px solid var(--linea); } dt { font-weight: 650; } dd { margin: 0; } dd ul { padding-left: 1.2rem; } .rel { margin-right: 1rem; } .pasadas { margin-block: 1.5rem 2.5rem; }</style>
+<style>.convocatorias { margin-block: 1.5rem 2.5rem; } h3::first-letter { text-transform: uppercase; } dl > div { display: grid; grid-template-columns: minmax(8rem, 0.5fr) 1fr; gap: 1rem; padding-block: 0.9rem; border-top: 1px solid var(--linea); } dt { font-weight: 650; } dd { margin: 0; } dd ul { padding-left: 1.2rem; } .rel { margin-right: 1rem; } .pasadas { margin-block: 1.5rem 2.5rem; } .lugar { font-weight: 500; }</style>
 <script>
   // Si la fecha ha pasado desde la última publicación, retira la inscripción.
   const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());

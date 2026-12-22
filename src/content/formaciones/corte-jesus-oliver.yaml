@@ -1,0 +1,22 @@
+publicado: true
+organiza: "davines"
+nombre: "Corte / Jesús Oliver"
+especialidad: "peluqueria"
+resumen: "Especialidad de Davines Education."
+dirigida: "Profesionales de peluquería."
+modalidad: "presencial"
+marcas:
+  - "davines"
+convocatorias:
+  - id: "corte-jesus-oliver-bilbao-2027-05-17"
+    fecha: "2027-05-17"
+    ciudad: "Bilbao"
+  - id: "corte-jesus-oliver-barcelona-2027-06-14"
+    fecha: "2027-06-14"
+    ciudad: "Barcelona"
+  - id: "corte-jesus-oliver-valencia-2027-07-05"
+    fecha: "2027-07-05"
+    ciudad: "Valencia"
+  - id: "corte-jesus-oliver-madrid-2027-07-12"
+    fecha: "2027-07-12"
+    ciudad: "Madrid"

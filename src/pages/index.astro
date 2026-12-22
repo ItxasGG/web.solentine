@@ -12,9 +12,10 @@ import sala from '../assets/fotos/sala-formacion-camillas.jpg';
 import equipoFoto from '../assets/fotos/ballancer-sesion.jpg';
 import mar from '../assets/fotos/mediterraneo-embarcadero.jpg';
 import posi from '../assets/marca/posi.png';
-import { articulos, equipo, fechaArticulo, marcas, sectores, sesiones } from '../lib/datos';
+import { articulos, enBaleares, equipo, fechaArticulo, marcas, sectores, sesiones } from '../lib/datos';
 import { temasBlog } from '../config/sitio';
-const [ss, ms, ps, as, { proximas }] = await Promise.all([sectores(), marcas(), equipo(), articulos(), sesiones()]);
+const [ss, ms, ps, as, todas] = await Promise.all([sectores(), marcas(), equipo(), articulos(), sesiones()]);
+const proximas = enBaleares(todas.proximas);
 const dos = proximas.slice(0, 2);
 // Cifras calculadas con los datos de la web
 const cifras = [

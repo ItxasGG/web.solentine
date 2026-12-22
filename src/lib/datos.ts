@@ -2,7 +2,20 @@ import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import { pruebas } from '../config/sitio';
 
 export type Formacion = CollectionEntry<'formaciones'>;
-export type Sesion = { id: string; fecha: string; horario?: string; plazas?: number; estado: 'abierta' | 'completa'; curso: Formacion; url: string };
+export type Sesion = { id: string; fecha: string; horario?: string; plazas?: number; estado: 'abierta' | 'completa'; ciudad?: string; curso: Formacion; url: string; nombre: string; enBaleares: boolean; lugar: string };
+
+export const organizadores = { solentine: 'Academia Solentine', davines: 'Davines Education' } as const;
+type Conv = Formacion['data']['convocatorias'][number];
+/** Dónde se hace una fecha, tal como se muestra en la agenda. */
+export const lugarDe = (curso: Formacion, c: Conv) => {
+  const d = curso.data;
+  if (c.ciudad) return c.ciudad;
+  if (d.modalidad === 'online') return 'En línea';
+  if (d.modalidad === 'hibrida') return `${d.isla} o en línea`;
+  return d.organiza === 'davines' ? `Academia Solentine, ${d.isla}` : d.isla ?? '';
+};
+/** Las fechas en Baleares: las que se muestran fuera de la agenda completa. */
+export const enBaleares = (l: Sesion[]) => l.filter((s) => s.enBaleares);
 
 /** Fecha de hoy en Baleares, en formato AAAA-MM-DD. */
 export const hoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
@@ -24,8 +37,8 @@ export async function formaciones(): Promise<Formacion[]> {
 }
 export async function sesiones() {
   const todas: Sesion[] = (await formaciones())
-    .flatMap((curso) => curso.data.convocatorias.map((c) => ({ ...c, curso, url: `/academia/${curso.id}` })))
-    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+    .flatMap((curso) => curso.data.convocatorias.map((c) => ({ ...c, curso, url: `/academia/${curso.id}`, nombre: c.nombre ?? curso.data.nombre, enBaleares: !c.ciudad, lugar: lugarDe(curso, c) })))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha) || Number(b.enBaleares) - Number(a.enBaleares));
   const limite = hoy();
   return { proximas: todas.filter((s) => s.fecha >= limite), pasadas: todas.filter((s) => s.fecha < limite).reverse() };
 }

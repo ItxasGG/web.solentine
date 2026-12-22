@@ -1,0 +1,19 @@
+publicado: true
+organiza: "davines"
+nombre: "Blond Mixology / Roch Lemay"
+especialidad: "peluqueria"
+resumen: "Formación de Davines Education."
+dirigida: "Profesionales de peluquería."
+modalidad: "presencial"
+marcas:
+  - "davines"
+convocatorias:
+  - id: "blond-mixology-roch-lemay-barcelona-2027-02-08"
+    fecha: "2027-02-08"
+    ciudad: "Barcelona"
+  - id: "blond-mixology-roch-lemay-barcelona-2027-02-09"
+    fecha: "2027-02-09"
+    ciudad: "Barcelona"
+  - id: "blond-mixology-roch-lemay-barcelona-2027-02-10"
+    fecha: "2027-02-10"
+    ciudad: "Barcelona"

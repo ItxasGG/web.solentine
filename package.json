@@ -14,7 +14,8 @@
     "build:pruebas": "node pruebas/construir.mjs",
     "demo": "npm run build:pruebas && node pruebas/servidor.mjs",
     "capturas": "node pruebas/capturas.mjs",
-    "test": "npm run build && npm run build:pruebas && node pruebas/recorridos.mjs"
+    "test": "npm run build && npm run build:pruebas && node pruebas/recorridos.mjs",
+    "test:completo": "npm run build && npm run build:pruebas && node pruebas/recorridos.mjs --completo"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

@@ -4,9 +4,9 @@ import Base from '../layouts/Base.astro';
 import Formulario from '../components/Formulario.astro';
 import sede from '../assets/fotos/sede-son-ferriol.jpg';
 import { contacto } from '../config/sitio';
-import { equipos, sesiones } from '../lib/datos';
+import { enBaleares, equipos, sesiones } from '../lib/datos';
 const listos = (await equipos()).filter((e) => e.data.enShowroom);
-const curso = (await sesiones()).proximas.find((s) => ['aparatologia', 'estetica'].includes(s.curso.data.especialidad));
+const curso = enBaleares((await sesiones()).proximas).find((s) => ['aparatologia', 'estetica'].includes(s.curso.data.especialidad));
 ---
 <Base titulo="Showroom en Son Ferriol" descripcion="Visita el showroom de Solentine en Son Ferriol, Mallorca. Prueba un equipo, pregunta por la formación y el servicio técnico y decide con calma.">
   <section class="apertura oscura contenedor"><div class="rejilla foto">
@@ -21,7 +21,7 @@ const curso = (await sesiones()).proximas.find((s) => ['aparatologia', 'estetica
   <section class="seccion" id="solicitar"><div class="contenedor dos">
     <div class="pila"><h2>Solicitar una demostración</h2><p>La visita no queda fijada hasta que el equipo de Solentine te la confirme.</p>
       <div class="otros"><h3>¿Quieres hacer números antes?</h3><p>Si ya has elegido un equipo, lo tendremos en cuenta en la consulta.</p><a class="enlace" data-conservar-equipo href="/asesoramiento-empresarial#formulario">Valorar la inversión con un asesor</a></div>
-      {curso && <div class="otros"><h3>Formación relacionada</h3><a class="enlace" href={curso.url}>{curso.curso.data.nombre}</a></div>}
+      {curso && <div class="otros"><h3>Formación relacionada</h3><a class="enlace" href={curso.url}>{curso.nombre}</a></div>}
     </div>
     <Formulario motivos={['demostracion']} /></div></section>
 </Base>

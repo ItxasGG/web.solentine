@@ -1,0 +1,17 @@
+publicado: true
+organiza: "davines"
+nombre: "Peinados sociales"
+especialidad: "peluqueria"
+resumen: "Especialidad de Davines Education."
+dirigida: "Profesionales de peluquería."
+modalidad: "presencial"
+marcas:
+  - "davines"
+convocatorias:
+  - id: "peinados-sociales-valencia-2027-04-26"
+    fecha: "2027-04-26"
+    ciudad: "Valencia"
+  - id: "peinados-sociales-barcelona-2027-05-10"
+    fecha: "2027-05-10"
+    ciudad: "Barcelona"
+    nombre: "Peinados sociales / Laura Medina"

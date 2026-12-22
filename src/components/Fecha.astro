@@ -1,21 +1,23 @@
 ---
 /** Una convocatoria en la agenda o en la portada. Los datos salen de src/content/formaciones. */
 import { especialidades } from '../config/sitio';
-import { dia, diaSemana, mesCorto, modalidades, type Sesion } from '../lib/datos';
+import { dia, diaSemana, mesCorto, organizadores, type Sesion } from '../lib/datos';
 interface Props { sesion: Sesion; breve?: boolean }
 const { sesion: s, breve = false } = Astro.props;
 const d = s.curso.data;
-const lugar = d.modalidad === 'online' ? 'En línea' : d.modalidad === 'hibrida' ? `${d.isla} o en línea` : d.isla;
+// Palabras para el filtro «Dónde»
+const donde = s.enBaleares ? `baleares ${d.modalidad === 'online' ? 'online' : d.isla}` : `peninsula ${s.ciudad}`;
 ---
-<article class="fecha" id={breve ? undefined : `s-${s.id}`} data-sesion data-fecha={s.fecha} data-especialidad={d.especialidad} data-isla={d.modalidad === 'online' ? 'online' : d.isla} data-mes={s.fecha.slice(0, 7)}>
+<article class="fecha" id={breve ? undefined : `s-${s.id}`} data-sesion data-fecha={s.fecha} data-especialidad={d.especialidad} data-donde={donde} data-mes={s.fecha.slice(0, 7)}>
   <time datetime={s.fecha}><span class="dia">{dia(s.fecha)}</span><span>{mesCorto(s.fecha)}</span><span class="suave">{diaSemana(s.fecha)}</span></time>
   <div>
-    <h3><a href={s.url}>{d.nombre}</a></h3>
-    <p class="suave">{especialidades[d.especialidad]} · {lugar ?? modalidades[d.modalidad]}{s.horario && ` · ${s.horario}`}</p>
-    {!breve && <p class="resumen">{d.resumen}</p>}
+    <p class="sello">{organizadores[d.organiza]}</p>
+    <h3><a href={s.url}>{s.nombre}</a></h3>
+    <p class="suave">{s.enBaleares ? `${especialidades[d.especialidad]} · ${s.lugar}` : s.lugar}{s.horario && ` · ${s.horario}`}</p>
+    {!breve && s.enBaleares && <p class="resumen">{d.resumen}</p>}
     {s.estado === 'completa' && <p class="completa">Plazas completas</p>}
   </div>
-  {!breve && <a class="enlace" href={`${s.url}?convocatoria=${s.id}#solicitar`}>{s.estado === 'completa' ? 'Avisadme si queda una plaza' : 'Solicitar plaza'}<span class="solo-lectores"> en {d.nombre}, {dia(s.fecha)} de {mesCorto(s.fecha)}</span></a>}
+  {!breve && <a class="enlace" href={`${s.url}?convocatoria=${s.id}#solicitar`}>{s.estado === 'completa' ? 'Avisadme si queda una plaza' : 'Solicitar plaza'}<span class="solo-lectores"> en {s.nombre}, {dia(s.fecha)} de {mesCorto(s.fecha)}, {s.lugar}</span></a>}
 </article>
 <style>
   .fecha { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem 1.25rem; padding-block: 1.5rem; border-top: 1px solid var(--linea); }
@@ -24,4 +26,5 @@ const lugar = d.modalidad === 'online' ? 'En línea' : d.modalidad === 'hibrida'
   h3 a { text-decoration: none; } h3 a:hover { text-decoration: underline; text-decoration-color: var(--coral); }
   .resumen { margin-top: 0.4rem; } .completa { font-weight: 650; margin-top: 0.4rem; }
   .enlace { grid-column: 2; justify-self: start; }
+  .sello { font-size: 0.75rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tinta-suave); margin-bottom: 0.2rem; }
 </style>

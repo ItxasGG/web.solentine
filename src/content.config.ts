@@ -48,6 +48,8 @@ const equipos = defineCollection({
 
 const esquemaFormacion = z.object({
   publicado: z.boolean().default(true),
+  // Quién organiza la formación: la Academia Solentine o Davines Education
+  organiza: z.enum(['solentine', 'davines']).default('solentine'),
   nombre: z.string(),
   especialidad: z.enum(['peluqueria', 'estetica', 'aparatologia', 'gestion', 'spas']),
   resumen: z.string(),
@@ -68,6 +70,10 @@ const esquemaFormacion = z.object({
     horario: z.string().optional(),
     plazas: z.number().optional(),
     estado: z.enum(['abierta', 'completa']).default('abierta'),
+    // Solo fuera de Baleares: la ciudad donde se hace (Barcelona, Madrid...)
+    ciudad: z.string().optional(),
+    // Opcional: nombre de esta fecha si no es el del curso (por ejemplo, «Business 1-1»)
+    nombre: z.string().optional(),
   })).default([]),
 });
 const formaciones = defineCollection({ loader: datos('formaciones'), schema: esquemaFormacion });

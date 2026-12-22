@@ -3,11 +3,12 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import SinFoto from '../../components/SinFoto.astro';
 import Fecha from '../../components/Fecha.astro';
-import { equipos, marcas, sesiones } from '../../lib/datos';
+import { enBaleares, equipos, marcas, sesiones } from '../../lib/datos';
 export async function getStaticPaths() { return (await marcas()).map((m) => ({ params: { id: m.id }, props: { m } })); }
 const { m } = Astro.props; const d = m.data;
 const aparatos = (await equipos()).filter((e) => e.data.marca?.id === m.id);
-const fechas = (await sesiones()).proximas.filter((s) => s.curso.data.marcas.some((x) => x.id === m.id)).slice(0, 3);
+const conMarca = (await sesiones()).proximas.filter((s) => s.curso.data.marcas.some((x) => x.id === m.id));
+const fechas = enBaleares(conMarca).slice(0, 3); const fuera = conMarca.some((s) => !s.enBaleares);
 const contacto = `/contacto?motivo=marca&marca=${m.id}`;
 ---
 <Base titulo={`${d.nombre} en Baleares`} descripcion={`${d.especialidad} para profesionales. ${d.relacion}`}>
@@ -25,7 +26,7 @@ const contacto = `/contacto?motivo=marca&marca=${m.id}`;
   </dl></div></section>
   {(aparatos.length > 0 || fechas.length > 0) && <section class="seccion"><div class="contenedor">
     {aparatos.length > 0 && <><h2>Equipos</h2><div class="aparatos">{aparatos.map((e) => <article><Image src={e.data.foto} alt={e.data.fotoAlt} widths={[400, 800]} sizes="(min-width: 46rem) 42vw, 100vw" /><h3>{e.data.nombre}</h3><a class="enlace" href={`/aparatologia#${e.id}`}>Ver el equipo<span class="solo-lectores"> {e.data.nombre}</span></a></article>)}</div></>}
-    {fechas.length > 0 && <><h2>Próximos cursos relacionados</h2><div style="margin-top:2rem;max-width:44rem">{fechas.map((f) => <Fecha sesion={f} breve />)}</div></>}
+    {fechas.length > 0 && <><h2>Próximos cursos relacionados</h2><div style="margin-top:2rem;max-width:44rem">{fechas.map((f) => <Fecha sesion={f} breve />)}</div>{fuera && <a class="enlace" href="/academia?donde=peninsula#agenda">Ver las formaciones en otras ciudades de España</a>}</>}
   </div></section>}
 </Base>
 <style>

@@ -12,7 +12,8 @@ Hace falta Node 22.12 o posterior. Abre una terminal en esta carpeta:
 | Editar y ver los cambios al momento | `npm run dev` | http://localhost:4321 |
 | Probar formularios y newsletter sin enviar nada | `npm run demo` | http://localhost:4330 |
 | Preparar la web final en `dist/` | `npm run build` | |
-| Comprobar que todo funciona | `npm test` | |
+| Comprobar la web mientras se hacen cambios | `npm test` | |
+| Comprobar todo, también formularios y newsletter (antes de publicar) | `npm run test:completo` | |
 | Repetir las capturas de `entrega/` | `npm run capturas` (después de `npm test`) | |
 
 `npm run demo` añade un curso ficticio marcado como [PRUEBA] y guarda los correos simulados en `pruebas/salida/correos`. Nada de eso llega a la web final.

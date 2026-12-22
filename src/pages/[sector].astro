@@ -3,11 +3,11 @@ import { Image } from 'astro:assets';
 import { getEntries } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Fecha from '../components/Fecha.astro';
-import { sectores, sesiones } from '../lib/datos';
+import { enBaleares, sectores, sesiones } from '../lib/datos';
 export async function getStaticPaths() { return (await sectores()).map((s) => ({ params: { sector: s.id }, props: { s } })); }
 const { s } = Astro.props; const d = s.data;
 const ms = (await getEntries(d.marcas)).filter((m) => m.data.publicado);
-const fechas = (await sesiones()).proximas.filter((x) => d.especialidades.includes(x.curso.data.especialidad)).slice(0, 3);
+const fechas = enBaleares((await sesiones()).proximas).filter((x) => d.especialidades.includes(x.curso.data.especialidad)).slice(0, 3);
 ---
 <Base titulo={d.nombre} descripcion={d.descripcion}>
   <section class="apertura oscura contenedor">

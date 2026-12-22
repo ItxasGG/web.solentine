@@ -76,7 +76,7 @@ Si estás pensando en dar un giro sostenible a tu salón, o simplemente quieres 
 
 Solicita tu consultoría gratuita y descubre cómo los mejores salones de Baleares ya están construyendo un futuro más bonito, más consciente y más rentable.
 
-Contacta con Solentine → [info@solentine.es](mailto:info@solentine.es) / tlf: 971760563
+Contacta con Solentine → [oficina@solentine.es](mailto:oficina@solentine.es) / tlf: 971760563
 
 Solentine cosmética profesional premium para salones que quier
 

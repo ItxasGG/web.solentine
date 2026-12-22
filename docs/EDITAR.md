@@ -36,7 +36,20 @@ convocatorias:
     estado: "completa"                # abierta o completa
 ```
 
-Lo que no se escribe no aparece. Con `completa`, el botón pasa a «Avisadme si queda una plaza». Las fechas pasadas dejan de admitir solicitudes solas y quedan en el histórico cuando se vuelve a generar la web. Conviene generarla al menos una vez por semana.
+Lo que no se escribe no aparece.
+
+### Formaciones de Davines Education
+
+Llevan `organiza: "davines"`. Las fechas de Mallorca se escriben como las demás y se hacen en la Academia Solentine. Las de otras ciudades llevan además `ciudad`:
+
+```yaml
+  - id: "rubios-madrid-2027-06-28"
+    fecha: "2027-06-28"
+    ciudad: "Madrid"
+    nombre: "Rubios"        # opcional, solo si esta fecha tiene otro nombre
+```
+
+La agenda empieza mostrando Baleares. Las demás ciudades aparecen al elegirlas en «Dónde». Fuera de la agenda (portada, sectores, newsletter) solo salen las fechas de Baleares. Con `completa`, el botón pasa a «Avisadme si queda una plaza». Las fechas pasadas dejan de admitir solicitudes solas y quedan en el histórico cuando se vuelve a generar la web. Conviene generarla al menos una vez por semana.
 
 ## Publicar u ocultar una marca, un equipo o una iniciativa
 

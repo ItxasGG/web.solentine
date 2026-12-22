@@ -1,0 +1,20 @@
+publicado: true
+organiza: "davines"
+nombre: "Alba Pérez"
+especialidad: "peluqueria"
+resumen: "Formación de Davines Education."
+dirigida: "Profesionales de peluquería."
+modalidad: "presencial"
+lugar: "Academia Solentine, Carrer de Plató, 19, Son Ferriol"
+isla: "Mallorca"
+marcas:
+  - "davines"
+convocatorias:
+  - id: "alba-perez-barcelona-2027-03-15"
+    fecha: "2027-03-15"
+    ciudad: "Barcelona"
+  - id: "alba-perez-2027-06-07"
+    fecha: "2027-06-07"
+  - id: "alba-perez-bilbao-2027-06-28"
+    fecha: "2027-06-28"
+    ciudad: "Bilbao"

@@ -6,7 +6,7 @@ import { articulos, fechaArticulo } from '../../lib/datos';
 const as = await articulos(); const temas = Object.entries(temasBlog).filter(([id]) => as.some((a) => a.data.tema === id));
 ---
 <Base titulo="Blog" descripcion="Artículos para profesionales de la peluquería y la estética: gestión de equipos, formación, sostenibilidad y tendencias.">
-  <section class="apertura oscura contenedor"><div class="rejilla ancha"><h1>Para leer entre cita y cita</h1><p class="entradilla">Ideas y experiencias del equipo de Solentine sobre el trabajo en el salón y en cabina.</p></div></section>
+  <section class="apertura oscura contenedor"><div class="rejilla ancha"><h1>Blog</h1><p class="entradilla">Ideas y experiencias del equipo de Solentine sobre el trabajo en el salón y en cabina.</p></div></section>
   <section class="seccion"><div class="contenedor">
     <div class="temas" role="group" aria-label="Filtrar por tema"><button type="button" data-tema="" aria-pressed="true">Todos</button>{temas.map(([id, t]) => <button type="button" data-tema={id} aria-pressed="false">{t}</button>)}</div>
     <div class="lista-art">{as.map((a, i) => <article data-articulo={a.data.tema}><a href={`/post/${a.id}`} tabindex="-1" aria-hidden="true"><Image src={a.data.imagen} alt="" widths={[400, 800]} sizes="(min-width: 46rem) 32vw, 100vw" loading={i < 2 ? 'eager' : 'lazy'} /></a><div><p class="nota">{temasBlog[a.data.tema]} · {fechaArticulo(a.data.fecha)} · {a.data.autor}</p><h2><a href={`/post/${a.id}`}>{a.data.titulo}</a></h2><p>{a.data.descripcion}</p></div></article>)}</div>

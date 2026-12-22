@@ -31,10 +31,10 @@ export function crearServidor({ raiz = join(aqui, '..', 'dist-pruebas') } = {}) 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) || b.consentimiento !== true) return null;
       const ya = estado.suscripciones.get(correo);
       // La respuesta es siempre la misma para no revelar quién está en la lista.
-      if (ya?.estado === 'confirmada') enviar(correo, 'Ya estás en la lista de Solentine al día', `Puedes cambiar tus temas aquí:\n${base}/newsletter/preferencias?token=${token(correo, 'gestion')}`);
+      if (ya?.estado === 'confirmada') enviar(correo, 'Ya estás en la newsletter de Solentine', `Puedes cambiar tus temas aquí:\n${base}/newsletter/preferencias?token=${token(correo, 'gestion')}`);
       else {
         estado.suscripciones.set(correo, { estado: 'pendiente', temas: b.temas ?? [], solicitud: new Date().toISOString(), textoConsentimiento: b.textoConsentimiento, origen: b.origen });
-        enviar(correo, 'Confirma tu alta en Solentine al día', `Pulsa este enlace para terminar el alta. Caduca en 48 horas:\n${base}/newsletter/confirmar?token=${token(correo, 'confirmar', CADUCA)}`);
+        enviar(correo, 'Confirma tu alta en la newsletter de Solentine', `Pulsa este enlace para terminar el alta. Caduca en 48 horas:\n${base}/newsletter/confirmar?token=${token(correo, 'confirmar', CADUCA)}`);
       }
       return { ok: true, estado: 'pendiente' };
     },

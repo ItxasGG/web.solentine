@@ -29,7 +29,7 @@ const { accion, titulo, texto, boton } = Astro.props;
   form.addEventListener('submit', async (e) => { e.preventDefault();
     try { const d = await pedir(accion!, { token, temas: accion === 'preferencias' ? casillas().filter((c) => c.checked).map((c) => c.value) : undefined });
       if (accion !== 'preferencias') form.hidden = true;
-      if (accion === 'confirmar') decir('Alta confirmada. Ya estás en la lista de «Solentine al día».', false, ['Elegir mis temas', `/newsletter/preferencias?token=${encodeURIComponent(d.token)}`]);
+      if (accion === 'confirmar') decir('Alta confirmada. Ya estás suscrito o suscrita a la newsletter.', false, ['Elegir mis temas', `/newsletter/preferencias?token=${encodeURIComponent(d.token)}`]);
       else decir(accion === 'baja' ? 'Te hemos dado de baja. No recibirás más envíos de la newsletter.' : 'Hemos guardado tus temas.');
     } catch { decir('No hemos podido completar la acción. Inténtalo de nuevo.', true); } });
 </script>

@@ -115,27 +115,28 @@ const [primero, ...otros] = as.slice(0, 3);
   </section>
 </Base>
 <style>
-  .portada { padding-top: clamp(1.75rem, 4vw, 3.5rem); --pisa: clamp(3.6rem, 11vw, 9.4rem); }
-  .portada h1 { font-size: clamp(2.7rem, 1rem + 6.2vw, 6.6rem); line-height: 0.98; text-wrap: wrap; } .portada h1 span { display: block; font-size: 0.4em; line-height: 1.1; letter-spacing: -0.015em; margin-top: 0.5em; text-wrap: balance; }
+  .portada { padding-top: clamp(1.75rem, 4vw, 3.5rem); --pisa: clamp(3.4rem, 9vw, 8rem); }
+  .portada h1 { font-size: clamp(3.8rem, 1.6rem + 6.4vw, 8rem); text-wrap: wrap; }
+  .portada h1 span { display: block; font: 500 clamp(1.15rem, 1rem + 0.6vw, 1.55rem)/1.25 var(--subtitulos); letter-spacing: 0.01em; text-transform: none; margin-top: 0.75rem; }
   .portada :global(picture) { display: contents; } .portada :global(.panoramica) { object-position: 50% 45%; }
-  @media (min-width: 58rem) { .portada h1 span { white-space: nowrap; } .portada .foto { grid-template-columns: 1.7fr 1fr; } .portada .texto { padding-bottom: calc(var(--pisa) + 1rem); } .portada .entradilla { font-size: 1.1rem; } .portada .acciones { margin-top: 1.25rem; gap: 0.5rem 1.1rem; } .portada .boton { padding-inline: 1rem; } }
+  @media (min-width: 58rem) { .portada .foto { grid-template-columns: 1.7fr 1fr; } .portada .texto { padding-bottom: calc(var(--pisa) + 1rem); } .portada .entradilla { font-size: 1.1rem; } .portada .acciones { margin-top: 1.25rem; gap: 0.5rem 1.1rem; } .portada .boton { padding-inline: 1rem; } }
   .donde { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); } .lugares { margin-top: 2rem; padding: 0; } .lugares li { border-top: 1px solid var(--linea); padding-block: 1.25rem; }
-  .lugares h3 { font-weight: 500; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem; } .lugares a { text-decoration-color: var(--coral); text-decoration-thickness: 2px; display: inline-block; padding-block: 0.2rem; }
+  .lugares h3 { font-weight: 500; font-size: 0.95rem;  text-transform: uppercase; margin-bottom: 0.4rem; font-family: var(--subtitulos); letter-spacing: 0.14em; } .lugares a { text-decoration-color: var(--coral); text-decoration-thickness: 2px; display: inline-block; padding-block: 0.2rem; }
   .triptico { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr auto; gap: 0.4rem; } .triptico img { width: 100%; height: 100%; min-height: 0; object-fit: cover; aspect-ratio: 3 / 4; } .triptico img:first-child { grid-row: span 2; aspect-ratio: auto; position: relative; }
-  figcaption { grid-column: 2; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; padding-top: 0.5rem; }
+  figcaption { grid-column: 2; font-size: 0.8rem;  text-transform: uppercase; line-height: 1.4; padding-top: 0.5rem; font-family: var(--subtitulos); letter-spacing: 0.14em; }
   @media (min-width: 58rem) { .donde { grid-template-columns: 1fr 1.75fr; } }
   .cifras { border-block: 1px solid var(--linea); } .cifras dl { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: clamp(2rem, 4vw, 3.5rem); } .cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; text-align: center; padding: 0.5rem clamp(0.5rem, 2vw, 2rem); } .cifras div + div { border-left: 1px solid var(--linea); }
-  .cifras dd { margin: 0; font: 400 semi-condensed clamp(2.6rem, 2rem + 2vw, 4rem)/1.1 var(--titulares); letter-spacing: -0.02em; } .cifras dt { font-size: clamp(0.72rem, 0.65rem + 0.25vw, 0.9rem); letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.4; margin-top: 0.5rem; max-width: 22ch; }
+  .cifras dd { margin: 0; font: 400 clamp(3.9rem, 3rem + 3vw, 6rem)/0.95 var(--titulares); letter-spacing: 0.015em; } .cifras dt { font-size: clamp(0.72rem, 0.65rem + 0.25vw, 0.9rem);  text-transform: uppercase; line-height: 1.4; margin-top: 0.5rem; max-width: 22ch; font-family: var(--subtitulos); letter-spacing: 0.14em; }
   .centrada { text-align: center; } .centrada > p { margin: 1rem auto 0; }
   .firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; margin: 2.5rem 0; padding: 0; } .firmas a { display: block; text-decoration: none; } .firmas img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .firmas .nombre { display: block; font: 400 semi-condensed clamp(1.2rem, 1rem + 1vw, 1.8rem)/1.15 var(--titulares); letter-spacing: -0.015em; text-transform: uppercase; margin-top: 1rem; } .firmas .que { display: block; font-size: 0.95rem; line-height: 1.45; color: var(--tinta-suave); margin-top: 0.3rem; } .firmas a:hover .nombre { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .firmas .nombre { display: block; font: 500 clamp(0.98rem, 0.82rem + 0.82vw, 1.48rem)/1.15 var(--subtitulos); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 1rem; } .firmas .que { display: block; font-size: 0.95rem; line-height: 1.45; color: var(--tinta-suave); margin-top: 0.3rem; } .firmas a:hover .nombre { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
   @media (min-width: 58rem) { .firmas { grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(1rem, 2vw, 1.75rem); } }
   .academia { display: grid; } .academia > img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; object-position: 50% 75%; }
   .academia .cuerpo { padding: clamp(3rem, 7vw, 6.5rem) var(--margen); } .academia .cuerpo > * + * { margin-top: 1.25rem; } .fechas { max-width: 36rem; padding-block: 0.5rem; }
   @media (min-width: 58rem) { .academia { grid-template-columns: 42fr 58fr; } .academia > img { aspect-ratio: auto; } .academia .cuerpo { padding-left: clamp(3rem, 7vw, 7rem); } }
-  .decidir { display: grid; gap: 3rem; margin-top: 2.5rem; } .decidir h3 { font: 400 semi-condensed 1.8rem/1.2 var(--titulares); margin: 1.5rem 0 0.6rem; }
+  .decidir { display: grid; gap: 3rem; margin-top: 2.5rem; } .decidir h3 { font: 500 1.48rem/1.2 var(--subtitulos); margin: 1.5rem 0 0.6rem; }
   .probar img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .calcular ul { list-style: none; } .calcular li { font: 400 semi-condensed clamp(1.4rem, 1.1rem + 1vw, 1.9rem)/1.25 var(--titulares); border-top: 1px solid var(--linea); padding-block: 1.4rem; } .calcular li:last-child { border-bottom: 1px solid var(--linea); }
+  .calcular ul { list-style: none; } .calcular li { font: italic 400 clamp(1.15rem, 0.9rem + 0.82vw, 1.56rem)/1.45 var(--texto); border-top: 1px solid var(--linea); padding-block: 1.4rem; } .calcular li:last-child { border-bottom: 1px solid var(--linea); }
   @media (min-width: 58rem) { .decidir { grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; } }
   .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 2.5rem; } .cabeza h2 { max-width: 20ch; }
   .retratos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; padding: 0; list-style: none; } .retratos li { display: grid; align-content: start; line-height: 1.4; } .retratos span { font-size: 0.95rem; }
@@ -145,7 +146,7 @@ const [primero, ...otros] = as.slice(0, 3);
   .relato { padding: 3rem var(--margen); display: grid; grid-template-columns: minmax(6.5rem, 11rem) 1fr; gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
   .relato blockquote { margin: 1rem 0; font-size: 1.15rem; line-height: 1.55; }
   @media (min-width: 72rem) { .proposito { grid-template-columns: 1.1fr 1fr; } .proposito .mar { aspect-ratio: auto; max-height: 36rem; } .relato { padding-block: 5rem; padding-left: clamp(2rem, 4vw, 4.5rem); } }
-  .lecturas { display: grid; gap: 2.5rem; } .lecturas h3 { font: 400 semi-condensed clamp(1.4rem, 1.1rem + 1vw, 2rem)/1.22 var(--titulares); margin: 0.3rem 0 0.4rem; } .lecturas a { text-decoration: none; } .lecturas a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+  .lecturas { display: grid; gap: 2.5rem; } .lecturas h3 { font: 500 clamp(1.15rem, 0.9rem + 0.82vw, 1.64rem)/1.22 var(--subtitulos); margin: 0.3rem 0 0.4rem; } .lecturas a { text-decoration: none; } .lecturas a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
   .grande img { width: 100%; margin-bottom: 1rem; } .lecturas div article { border-top: 1px solid var(--linea); padding-block: 1.5rem; }
   @media (min-width: 58rem) { .lecturas { grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 6vw, 6rem); } }
   .boletin { margin-top: var(--aire); } .boletin h2 { margin-bottom: 1rem; }

@@ -27,8 +27,8 @@ const fechas = enBaleares((await sesiones()).proximas).filter((x) => d.especiali
   </div></section>
 </Base>
 <style>
-  .preguntas { list-style: none; } .preguntas li { font: 400 semi-condensed clamp(1.35rem, 1.1rem + 1vw, 1.9rem)/1.3 var(--titulares); padding-block: 1.25rem; border-top: 1px solid var(--linea); }
-  .ayudas { margin-top: 2.5rem; } .ayudas > div { display: grid; gap: 0.6rem 3rem; padding-block: 2rem; border-top: 1px solid var(--linea); } .ayudas h3 { font: 400 semi-condensed 1.7rem/1.2 var(--titulares); }
+  .preguntas { list-style: none; } .preguntas li { font: italic 400 clamp(1.11rem, 0.9rem + 0.82vw, 1.56rem)/1.45 var(--texto); padding-block: 1.25rem; border-top: 1px solid var(--linea); }
+  .ayudas { margin-top: 2.5rem; } .ayudas > div { display: grid; gap: 0.6rem 3rem; padding-block: 2rem; border-top: 1px solid var(--linea); } .ayudas h3 { font: 500 1.39rem/1.2 var(--subtitulos); }
   @media (min-width: 58rem) { .ayudas > div { grid-template-columns: 0.75fr 1.25fr; } }
-  .lista { margin-top: 2rem; } .lista span { font: 400 semi-condensed 1.6rem/1.2 var(--titulares); }
+  .lista { margin-top: 2rem; } .lista span { font: 500 1.31rem/1.2 var(--subtitulos); }
 </style>

@@ -47,8 +47,8 @@ const en = (mes: string, d: number) => sesiones.filter((s) => s.fecha === `${mes
 <style>
   .agenda { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); margin-top: 2.5rem; } aside { display: grid; gap: 2rem; align-content: start; }
   .filtros { display: grid; gap: 1rem; } .filtro label { display: block; font-weight: 650; margin-bottom: 0.35rem; } .limpiar { background: none; border: 0; font: 650 1rem var(--texto); text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; cursor: pointer; justify-self: start; color: inherit; }
-  .mes { font: 400 semi-condensed 1.7rem/1.2 var(--titulares); margin: 2.25rem 0 1rem; } summary { font-weight: 650; cursor: pointer; padding-block: 0.5rem; }
-  table { width: 100%; border-collapse: collapse; text-align: center; } caption { font: 400 semi-condensed 1.35rem/1.3 var(--titulares); padding-block: 0.75rem; text-align: left; } th { font-weight: 600; font-size: 0.9rem; } td, th { height: 2.75rem; width: 14.28%; } td a { display: grid; place-items: center; height: 2.75rem; background: var(--tinta); color: #fff; text-decoration: none; font-weight: 700; } td a:hover { background: #24495b; }
+  .mes { font: 400 2.55rem/0.95 var(--titulares); margin: 2.25rem 0 1rem; } summary { font-weight: 650; cursor: pointer; padding-block: 0.5rem; }
+  table { width: 100%; border-collapse: collapse; text-align: center; } caption { font: 500 1.11rem/1.3 var(--subtitulos); padding-block: 0.75rem; text-align: left; } th { font-weight: 600; font-size: 0.9rem; } td, th { height: 2.75rem; width: 14.28%; } td a { display: grid; place-items: center; height: 2.75rem; background: var(--tinta); color: #fff; text-decoration: none; font-weight: 700; } td a:hover { background: #12385e; }
   /* Días con formaciones propias de la Academia Solentine */
   td a.propia { background: #6f8fa3; } td a.propia:hover { background: #5b7a8e; }
   /* Días con Método Mossura: champán, con número en tinta para que se lea */

@@ -14,7 +14,7 @@ const as = await articulos(); const temas = Object.entries(temasBlog).filter(([i
 </Base>
 <style>
   .temas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; } .temas button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--tinta); background: none; color: var(--tinta); font: 600 1rem var(--texto); border-radius: 2px; cursor: pointer; } .temas [aria-pressed='true'] { background: var(--tinta); color: #fff; }
-  article { display: grid; gap: 1.25rem 3rem; padding-block: 2.5rem; border-top: 1px solid var(--linea); } img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; } h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); line-height: 1.18; margin: 0.5rem 0 0.9rem; } h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+  article { display: grid; gap: 1.25rem 3rem; padding-block: 2.5rem; border-top: 1px solid var(--linea); } img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; } h2 { font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3.3rem); line-height: 1.22; margin: 0.5rem 0 0.9rem; } h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
   @media (min-width: 46rem) { article { grid-template-columns: 0.7fr 1.3fr; align-items: center; } }
 </style>
 <script>

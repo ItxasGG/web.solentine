@@ -1,6 +1,8 @@
 ---
-import '@fontsource-variable/noto-serif-display/standard.css';
-import '@fontsource-variable/roboto/wght.css';
+import '../styles/fuentes.css';
+import '@fontsource-variable/oswald/wght.css';
+import '@fontsource-variable/lora/wght.css';
+import '@fontsource-variable/lora/wght-italic.css';
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
@@ -24,7 +26,7 @@ const negocio = { '@context': 'https://schema.org', '@type': 'LocalBusiness', na
     <link rel="canonical" href={canonica} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#142E3B" />
+    <meta name="theme-color" content="#03203D" />
     <meta property="og:type" content={tipo} /><meta property="og:locale" content="es_ES" /><meta property="og:site_name" content="Solentine" />
     <meta property="og:title" content={completo} /><meta property="og:description" content={descripcion} /><meta property="og:url" content={canonica} /><meta property="og:image" content={new URL(imagen, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />

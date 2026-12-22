@@ -20,8 +20,8 @@ const gestion = (await articulos()).filter((a) => ['gestion', 'equipos'].include
     <Formulario motivos={['asesoramiento']} /></div></section>
 </Base>
 <style>
-  .voces { display: grid; gap: 2.5rem; } .voces > div { border-top: 3px solid var(--coral); padding-top: 1.25rem; } .voces h2 { font: 500 0.85rem/1.4 var(--texto); letter-spacing: 0.07em; } .voces div p { font: 400 semi-condensed 1.45rem/1.35 var(--titulares); margin-top: 0.75rem; }
+  .voces { display: grid; gap: 2.5rem; } .voces > div { border-top: 3px solid var(--coral); padding-top: 1.25rem; } .voces h2 { font: 500 0.85rem/1.4 var(--subtitulos); letter-spacing: 0.14em; text-transform: uppercase; } .voces div p { font: italic 400 1.19rem/1.45 var(--texto); margin-top: 0.75rem; }
   @media (min-width: 58rem) { .voces { grid-template-columns: 1.2fr 1fr 1fr; gap: 3rem; } .voces > div:nth-child(2) { margin-top: 3rem; } .voces > div:nth-child(3) { margin-top: 6rem; } .voces .nota { grid-column: 1 / -1; } .revisar { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; } .revisar li:nth-last-child(2) { border-bottom: 1px solid var(--linea); } }
-  .caso { list-style: none; margin-top: 3.5rem; counter-reset: c; } .caso li { counter-increment: c; display: grid; gap: 0.5rem 3rem; padding-block: 1.75rem; border-top: 1px solid #ffffff45; } .caso h3 { font: 400 semi-condensed clamp(1.45rem, 1.2rem + 1vw, 2rem)/1.2 var(--titulares); } .cierre { margin-top: 2rem; max-width: 56ch; }
+  .caso { list-style: none; margin-top: 3.5rem; counter-reset: c; } .caso li { counter-increment: c; display: grid; gap: 0.5rem 3rem; padding-block: 1.75rem; border-top: 1px solid #ffffff45; } .caso h3 { font: 500 clamp(1.19rem, 0.98rem + 0.82vw, 1.64rem)/1.2 var(--subtitulos); } .cierre { margin-top: 2rem; max-width: 56ch; }
   @media (min-width: 58rem) { .caso li { grid-template-columns: 0.75fr 1.25fr; } }
 </style>
